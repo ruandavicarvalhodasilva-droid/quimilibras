@@ -8,6 +8,7 @@ import {
   Layers,
   MonitorPlay,
   SlidersHorizontal,
+  Sparkles,
   Trophy,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -24,6 +25,7 @@ import { MolecularBackdrop } from '@/components/layout/MolecularBackdrop'
 import { CHEMISTRY_QUESTIONS } from '@/data/questions'
 import { LIBRAS_QUESTIONS } from '@/data/libras'
 import { INCLUSIVE_ROUNDS } from '@/data/inclusive'
+import { LIBRAS_SIGN_REGISTRY } from '@/avatar/library/registry'
 import {
   DEFAULT_GAME_SETTINGS,
   STORAGE_KEYS,
@@ -148,7 +150,8 @@ export default function Modes() {
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
               Configure o nível de dificuldade e o cronômetro da sessão e escolha uma das
-              três modalidades interativas do QUIMILIBRAS.
+              quatro modalidades interativas do QUIMILIBRAS — incluindo o novo quiz 3D{' '}
+              <strong className="text-cyan-200">Qual é o sinal?</strong>.
             </p>
           </div>
 
@@ -242,14 +245,103 @@ export default function Modes() {
           </div>
         </section>
 
-        {/* Cards das 3 Modalidades */}
+        {/* Cards das 4 Modalidades (incluindo Quiz 3D "Qual é o sinal?") */}
         <section
           aria-labelledby="titulo-lista-modalidades"
-          className="mt-8 grid gap-6 lg:grid-cols-3"
+          className="mt-8 grid gap-6 md:grid-cols-2"
         >
           <h2 id="titulo-lista-modalidades" className="sr-only">
             Modalidades disponíveis
           </h2>
+
+          {/* Novo Modo: Quiz 3D "Qual é o sinal?" (Biblioteca de 8 Sinais Experimentais) */}
+          {(() => {
+            const readyCount = LIBRAS_SIGN_REGISTRY.filter(
+              (s) => s.availability === 'ready_experimental',
+            ).length
+            let quizBest = 0
+            try {
+              const raw = window.localStorage.getItem('quimilibras_best_sign_quiz')
+              quizBest = raw ? Number(raw) || 0 : 0
+            } catch {
+              quizBest = 0
+            }
+
+            return (
+              <Card
+                interactive
+                className="flex flex-col justify-between border-cyan-400/30 bg-gradient-to-b from-[#0E1E3B]/95 to-[#09142A]/95"
+              >
+                <div>
+                  <CardHeader className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-500/15 text-cyan-300">
+                        <Sparkles className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <Badge variant="libras">Avatar 3D • {readyCount} Sinais</Badge>
+                    </div>
+
+                    <div className="space-y-2">
+                      <CardTitle className="text-xl">Qual é o sinal?</CardTitle>
+                      <CardDescription>
+                        Observe o avatar 3D reproduzindo em loop os sinais experimentais da
+                        Biblioteca do QUIMILIBRAS e escolha entre 4 conceitos químicos qual sinal
+                        está sendo executado.
+                      </CardDescription>
+                    </div>
+                  </CardHeader>
+
+                  <CardContent className="space-y-4">
+                    <div className="rounded-xl border border-amber-400/20 bg-amber-500/8 p-3.5 text-xs leading-relaxed text-amber-100/90">
+                      <span className="font-semibold text-amber-200">
+                        Estudo experimental:{' '}
+                      </span>
+                      REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE. Carregamento sob
+                      demanda em canvas 3D único.
+                    </div>
+
+                    <dl className="grid grid-cols-2 gap-3 text-xs">
+                      <div className="rounded-xl border border-white/8 bg-white/3 p-3">
+                        <dt className="text-slate-400">Formato</dt>
+                        <dd className="mt-1 font-semibold text-slate-100">4 alternativas</dd>
+                      </div>
+                      <div className="rounded-xl border border-white/8 bg-white/3 p-3">
+                        <dt className="text-slate-400">Conteúdo</dt>
+                        <dd className="mt-1 font-[var(--font-mono)] font-semibold text-cyan-200">
+                          {readyCount} sinais 3D
+                        </dd>
+                      </div>
+                    </dl>
+
+                    {quizBest > 0 && (
+                      <div className="flex items-center justify-between rounded-xl border border-emerald-400/20 bg-emerald-500/8 px-3.5 py-2 text-xs text-emerald-200">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Trophy className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                          Melhor pontuação local
+                        </span>
+                        <span className="font-[var(--font-mono)] font-semibold">
+                          {quizBest} pts
+                        </span>
+                      </div>
+                    )}
+                  </CardContent>
+                </div>
+
+                <CardFooter className="border-t border-white/8 pt-4">
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    className="w-full"
+                    disabled={readyCount < 4}
+                    onClick={() => navigate('/jogar/qual-sinal')}
+                  >
+                    Iniciar Qual é o sinal?
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </CardFooter>
+              </Card>
+            )
+          })()}
           {modalities.map((mode) => {
             const Icon = mode.icon
             return (

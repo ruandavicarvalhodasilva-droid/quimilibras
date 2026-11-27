@@ -15,6 +15,7 @@ const JoinRoom = lazy(() => import('@/pages/JoinRoom'))
 const HostLobby = lazy(() => import('@/pages/HostLobby'))
 const ParticipantLobby = lazy(() => import('@/pages/ParticipantLobby'))
 const AvatarPrototype = lazy(() => import('@/pages/AvatarPrototype'))
+const SignQuizGame = lazy(() => import('@/pages/SignQuizGame'))
 
 function RouteFallback() {
   return (
@@ -39,6 +40,7 @@ export function App() {
               <Route path="/" element={<Home />} />
               <Route path="/modos" element={<Modes />} />
               <Route path="/jogar/libras" element={<LibrasGame />} />
+              <Route path="/jogar/qual-sinal" element={<SignQuizGame />} />
               <Route path="/jogar/quimica" element={<ChemistryGame />} />
               <Route path="/jogar/inclusiva" element={<InclusiveGame />} />
               <Route path="/resultados" element={<Results />} />
