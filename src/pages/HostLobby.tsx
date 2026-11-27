@@ -49,7 +49,10 @@ export default function HostLobby() {
   const onlineAvailable = isSupabaseConfigured()
 
   const validUuid = isValidRoomUuid(roomId)
-  const hostSession = validUuid ? getHostSession(roomId) : null
+  const hostSession = useMemo(
+    () => (validUuid ? getHostSession(roomId) : null),
+    [roomId, validUuid],
+  )
 
   const [roomState, setRoomState] = useState<RoomStateResponse | null>(null)
   const [loading, setLoading] = useState(true)

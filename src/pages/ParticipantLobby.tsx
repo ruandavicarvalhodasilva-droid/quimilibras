@@ -43,7 +43,10 @@ export default function ParticipantLobby() {
   const onlineAvailable = isSupabaseConfigured()
 
   const validUuid = isValidRoomUuid(roomId)
-  const session = validUuid ? getParticipantSession(roomId) : null
+  const session = useMemo(
+    () => (validUuid ? getParticipantSession(roomId) : null),
+    [roomId, validUuid],
+  )
 
   const [roomState, setRoomState] = useState<RoomStateResponse | null>(null)
   const [loading, setLoading] = useState(true)

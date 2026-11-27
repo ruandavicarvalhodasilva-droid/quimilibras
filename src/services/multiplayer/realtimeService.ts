@@ -72,6 +72,16 @@ export function subscribeToRoom(params: {
   if (!client) return null
 
   const channelName = getRoomChannelName(params.roomId)
+
+  // Remove qualquer canal residual com o mesmo tópico antes de criar nova instância,
+  // evitando "cannot add presence callbacks ... after subscribe()" em reconexões rápidas.
+  const expectedTopic = `realtime:${channelName}`
+  for (const existing of client.getChannels()) {
+    if (existing.topic === expectedTopic) {
+      void client.removeChannel(existing)
+    }
+  }
+
   const channel: RealtimeChannel = client.channel(channelName, {
     config: {
       broadcast: { self: false },
@@ -149,8 +159,8 @@ export function subscribeToRoom(params: {
     closed = true
     try {
       if (params.presenceMeta?.role === 'participant' && params.presenceMeta.participantId) {
-        await channel.untrack()
-        await channel.send({
+        void channel.untrack()
+        void channel.send({
           type: 'broadcast',
           event: 'participant_left',
           payload: {
@@ -178,7 +188,7 @@ export function subscribeToRoom(params: {
       if (closed) return
       closed = true
       try {
-        await channel.untrack()
+        void channel.untrack()
       } catch {
         // noop
       }
