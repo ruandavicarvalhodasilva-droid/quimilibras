@@ -1,0 +1,18 @@
+# Dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Vercel e variáveis locais
+.vercel/
+.env
+.env.local
+.env.*.local
+
+# Logs e sistema
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+.vercel
+.env*

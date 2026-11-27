@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "1.2",
+  "id": "quimilibras-experimental-atomo-01",
+  "name": "ÁTOMO — ESTUDO EXPERIMENTAL 01",
+  "description": "REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE. Baseada em Sousa e Silveira (2011, p. 44) [rev7-smooth].",
+  "category": "Estudos Experimentais",
+  "collection": "Química — Pré-Validação",
+  "isTechnicalDraft": true,
+  "durationSeconds": 4.3,
+  "loop": true,
+  "keyframes": [
+    {
+      "id": "atomo-exp-kf-0",
+      "label": "Pose inicial (diante do peito)",
+      "timeSeconds": 0,
+      "easing": "smootherStep",
+      "anticipation": 0.08,
+      "settle": 0.08,
+      "pose": {
+        "head": { "x": 0.01, "y": 0, "z": 0 },
+        "neck": { "x": 0.005, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": -0.06, "y": 0.18, "z": -0.05 },
+        "rightHand": { "x": 0.08, "y": -0.2, "z": 0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.42, "middle": 0.36, "distal": 0.28, "spread": 0.12 },
+          "index": { "proximal": 0.56, "middle": 0.64, "distal": 0.46, "spread": 0.05 },
+          "middle": { "proximal": 0.6, "middle": 0.68, "distal": 0.5, "spread": 0.01 },
+          "ring": { "proximal": 0.64, "middle": 0.7, "distal": 0.52, "spread": -0.02 },
+          "pinky": { "proximal": 0.66, "middle": 0.72, "distal": 0.54, "spread": -0.05 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.03, "middle": 0.02, "distal": 0.02, "spread": 0.28 },
+          "index": { "proximal": 1.06, "middle": 1.14, "distal": 0.68, "spread": 0.02 },
+          "middle": { "proximal": 1.12, "middle": 1.2, "distal": 0.74, "spread": 0 },
+          "ring": { "proximal": 1.1, "middle": 1.16, "distal": 0.72, "spread": -0.02 },
+          "pinky": { "proximal": 0.04, "middle": 0.05, "distal": 0.04, "spread": -0.1 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.08, "y": 1.23, "z": 0.24 },
+        "rightHandIK": { "enabled": true, "x": -0.16, "y": 1.22, "z": 0.36 }
+      }
+    },
+    {
+      "id": "atomo-exp-kf-1",
+      "label": "Início da órbita — Lado direito",
+      "timeSeconds": 0.55,
+      "easing": "smootherStep",
+      "anticipation": 0.08,
+      "settle": 0.08,
+      "pose": {
+        "head": { "x": 0.01, "y": 0, "z": 0 },
+        "neck": { "x": 0.005, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": -0.06, "y": 0.18, "z": -0.05 },
+        "rightHand": { "x": 0.08, "y": -0.2, "z": 0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.42, "middle": 0.36, "distal": 0.28, "spread": 0.12 },
+          "index": { "proximal": 0.56, "middle": 0.64, "distal": 0.46, "spread": 0.05 },
+          "middle": { "proximal": 0.6, "middle": 0.68, "distal": 0.5, "spread": 0.01 },
+          "ring": { "proximal": 0.64, "middle": 0.7, "distal": 0.52, "spread": -0.02 },
+          "pinky": { "proximal": 0.66, "middle": 0.72, "distal": 0.54, "spread": -0.05 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.03, "middle": 0.02, "distal": 0.02, "spread": 0.28 },
+          "index": { "proximal": 1.06, "middle": 1.14, "distal": 0.68, "spread": 0.02 },
+          "middle": { "proximal": 1.12, "middle": 1.2, "distal": 0.74, "spread": 0 },
+          "ring": { "proximal": 1.1, "middle": 1.16, "distal": 0.72, "spread": -0.02 },
+          "pinky": { "proximal": 0.04, "middle": 0.05, "distal": 0.04, "spread": -0.1 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.08, "y": 1.23, "z": 0.24 },
+        "rightHandIK": { "enabled": true, "x": -0.17, "y": 1.28, "z": 0.38 }
+      }
+    },
+    {
+      "id": "atomo-exp-kf-2",
+      "label": "Órbita — Quadrante superior",
+      "timeSeconds": 1.05,
+      "easing": "smootherStep",
+      "anticipation": 0.08,
+      "settle": 0.08,
+      "pose": {
+        "head": { "x": 0.01, "y": 0, "z": 0 },
+        "neck": { "x": 0.005, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": -0.06, "y": 0.18, "z": -0.05 },
+        "rightHand": { "x": 0.1, "y": -0.16, "z": 0.08 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.42, "middle": 0.36, "distal": 0.28, "spread": 0.12 },
+          "index": { "proximal": 0.56, "middle": 0.64, "distal": 0.46, "spread": 0.05 },
+          "middle": { "proximal": 0.6, "middle": 0.68, "distal": 0.5, "spread": 0.01 },
+          "ring": { "proximal": 0.64, "middle": 0.7, "distal": 0.52, "spread": -0.02 },
+          "pinky": { "proximal": 0.66, "middle": 0.72, "distal": 0.54, "spread": -0.05 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.03, "middle": 0.02, "distal": 0.02, "spread": 0.28 },
+          "index": { "proximal": 1.06, "middle": 1.14, "distal": 0.68, "spread": 0.02 },
+          "middle": { "proximal": 1.12, "middle": 1.2, "distal": 0.74, "spread": 0 },
+          "ring": { "proximal": 1.1, "middle": 1.16, "distal": 0.72, "spread": -0.02 },
+          "pinky": { "proximal": 0.04, "middle": 0.05, "distal": 0.04, "spread": -0.1 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.08, "y": 1.23, "z": 0.24 },
+        "rightHandIK": { "enabled": true, "x": -0.01, "y": 1.39, "z": 0.43 }
+      }
+    },
+    {
+      "id": "atomo-exp-kf-3",
+      "label": "Órbita — Quadrante frontal/esq.",
+      "timeSeconds": 1.55,
+      "easing": "smootherStep",
+      "anticipation": 0.08,
+      "settle": 0.08,
+      "pose": {
+        "head": { "x": 0.01, "y": 0, "z": 0 },
+        "neck": { "x": 0.005, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": -0.06, "y": 0.18, "z": -0.05 },
+        "rightHand": { "x": 0.1, "y": -0.12, "z": 0.05 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.42, "middle": 0.36, "distal": 0.28, "spread": 0.12 },
+          "index": { "proximal": 0.56, "middle": 0.64, "distal": 0.46, "spread": 0.05 },
+          "middle": { "proximal": 0.6, "middle": 0.68, "distal": 0.5, "spread": 0.01 },
+          "ring": { "proximal": 0.64, "middle": 0.7, "distal": 0.52, "spread": -0.02 },
+          "pinky": { "proximal": 0.66, "middle": 0.72, "distal": 0.54, "spread": -0.05 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.03, "middle": 0.02, "distal": 0.02, "spread": 0.28 },
+          "index": { "proximal": 1.06, "middle": 1.14, "distal": 0.68, "spread": 0.02 },
+          "middle": { "proximal": 1.12, "middle": 1.2, "distal": 0.74, "spread": 0 },
+          "ring": { "proximal": 1.1, "middle": 1.16, "distal": 0.72, "spread": -0.02 },
+          "pinky": { "proximal": 0.04, "middle": 0.05, "distal": 0.04, "spread": -0.1 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.08, "y": 1.23, "z": 0.24 },
+        "rightHandIK": { "enabled": true, "x": 0.11, "y": 1.33, "z": 0.46 }
+      }
+    },
+    {
+      "id": "atomo-exp-kf-4",
+      "label": "Órbita — Quadrante inferior (peito)",
+      "timeSeconds": 2.05,
+      "easing": "smootherStep",
+      "anticipation": 0.08,
+      "settle": 0.08,
+      "pose": {
+        "head": { "x": 0.01, "y": 0, "z": 0 },
+        "neck": { "x": 0.005, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": -0.06, "y": 0.18, "z": -0.05 },
+        "rightHand": { "x": 0.06, "y": -0.18, "z": 0.08 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.42, "middle": 0.36, "distal": 0.28, "spread": 0.12 },
+          "index": { "proximal": 0.56, "middle": 0.64, "distal": 0.46, "spread": 0.05 },
+          "middle": { "proximal": 0.6, "middle": 0.68, "distal": 0.5, "spread": 0.01 },
+          "ring": { "proximal": 0.64, "middle": 0.7, "distal": 0.52, "spread": -0.02 },
+          "pinky": { "proximal": 0.66, "middle": 0.72, "distal": 0.54, "spread": -0.05 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.03, "middle": 0.02, "distal": 0.02, "spread": 0.28 },
+          "index": { "proximal": 1.06, "middle": 1.14, "distal": 0.68, "spread": 0.02 },
+          "middle": { "proximal": 1.12, "middle": 1.2, "distal": 0.74, "spread": 0 },
+          "ring": { "proximal": 1.1, "middle": 1.16, "distal": 0.72, "spread": -0.02 },
+          "pinky": { "proximal": 0.04, "middle": 0.05, "distal": 0.04, "spread": -0.1 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.08, "y": 1.23, "z": 0.24 },
+        "rightHandIK": { "enabled": true, "x": -0.02, "y": 1.18, "z": 0.44 }
+      }
+    },
+    {
+      "id": "atomo-exp-kf-5",
+      "label": "Órbita — Quadrante direito",
+      "timeSeconds": 2.55,
+      "easing": "smootherStep",
+      "anticipation": 0.08,
+      "settle": 0.08,
+      "pose": {
+        "head": { "x": 0.01, "y": 0, "z": 0 },
+        "neck": { "x": 0.005, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": -0.06, "y": 0.18, "z": -0.05 },
+        "rightHand": { "x": 0.08, "y": -0.2, "z": 0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.42, "middle": 0.36, "distal": 0.28, "spread": 0.12 },
+          "index": { "proximal": 0.56, "middle": 0.64, "distal": 0.46, "spread": 0.05 },
+          "middle": { "proximal": 0.6, "middle": 0.68, "distal": 0.5, "spread": 0.01 },
+          "ring": { "proximal": 0.64, "middle": 0.7, "distal": 0.52, "spread": -0.02 },
+          "pinky": { "proximal": 0.66, "middle": 0.72, "distal": 0.54, "spread": -0.05 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.03, "middle": 0.02, "distal": 0.02, "spread": 0.28 },
+          "index": { "proximal": 1.06, "middle": 1.14, "distal": 0.68, "spread": 0.02 },
+          "middle": { "proximal": 1.12, "middle": 1.2, "distal": 0.74, "spread": 0 },
+          "ring": { "proximal": 1.1, "middle": 1.16, "distal": 0.72, "spread": -0.02 },
+          "pinky": { "proximal": 0.04, "middle": 0.05, "distal": 0.04, "spread": -0.1 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.08, "y": 1.23, "z": 0.24 },
+        "rightHandIK": { "enabled": true, "x": -0.18, "y": 1.26, "z": 0.39 }
+      }
+    },
+    {
+      "id": "atomo-exp-kf-6",
+      "label": "Órbita — Fechamento superior",
+      "timeSeconds": 3.05,
+      "easing": "smootherStep",
+      "anticipation": 0.08,
+      "settle": 0.08,
+      "pose": {
+        "head": { "x": 0.01, "y": 0, "z": 0 },
+        "neck": { "x": 0.005, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": -0.06, "y": 0.18, "z": -0.05 },
+        "rightHand": { "x": 0.1, "y": -0.16, "z": 0.08 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.42, "middle": 0.36, "distal": 0.28, "spread": 0.12 },
+          "index": { "proximal": 0.56, "middle": 0.64, "distal": 0.46, "spread": 0.05 },
+          "middle": { "proximal": 0.6, "middle": 0.68, "distal": 0.5, "spread": 0.01 },
+          "ring": { "proximal": 0.64, "middle": 0.7, "distal": 0.52, "spread": -0.02 },
+          "pinky": { "proximal": 0.66, "middle": 0.72, "distal": 0.54, "spread": -0.05 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.03, "middle": 0.02, "distal": 0.02, "spread": 0.28 },
+          "index": { "proximal": 1.06, "middle": 1.14, "distal": 0.68, "spread": 0.02 },
+          "middle": { "proximal": 1.12, "middle": 1.2, "distal": 0.74, "spread": 0 },
+          "ring": { "proximal": 1.1, "middle": 1.16, "distal": 0.72, "spread": -0.02 },
+          "pinky": { "proximal": 0.04, "middle": 0.05, "distal": 0.04, "spread": -0.1 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.08, "y": 1.23, "z": 0.24 },
+        "rightHandIK": { "enabled": true, "x": -0.01, "y": 1.38, "z": 0.43 }
+      }
+    },
+    {
+      "id": "atomo-exp-kf-7",
+      "label": "Desaceleração orbital lateral",
+      "timeSeconds": 3.6,
+      "easing": "smootherStep",
+      "anticipation": 0.08,
+      "settle": 0.08,
+      "pose": {
+        "head": { "x": 0.01, "y": 0, "z": 0 },
+        "neck": { "x": 0.005, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": -0.06, "y": 0.18, "z": -0.05 },
+        "rightHand": { "x": 0.08, "y": -0.18, "z": 0.09 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.42, "middle": 0.36, "distal": 0.28, "spread": 0.12 },
+          "index": { "proximal": 0.56, "middle": 0.64, "distal": 0.46, "spread": 0.05 },
+          "middle": { "proximal": 0.6, "middle": 0.68, "distal": 0.5, "spread": 0.01 },
+          "ring": { "proximal": 0.64, "middle": 0.7, "distal": 0.52, "spread": -0.02 },
+          "pinky": { "proximal": 0.66, "middle": 0.72, "distal": 0.54, "spread": -0.05 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.03, "middle": 0.02, "distal": 0.02, "spread": 0.28 },
+          "index": { "proximal": 1.06, "middle": 1.14, "distal": 0.68, "spread": 0.02 },
+          "middle": { "proximal": 1.12, "middle": 1.2, "distal": 0.74, "spread": 0 },
+          "ring": { "proximal": 1.1, "middle": 1.16, "distal": 0.72, "spread": -0.02 },
+          "pinky": { "proximal": 0.04, "middle": 0.05, "distal": 0.04, "spread": -0.1 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.08, "y": 1.23, "z": 0.24 },
+        "rightHandIK": { "enabled": true, "x": -0.17, "y": 1.26, "z": 0.38 }
+      }
+    },
+    {
+      "id": "atomo-exp-kf-8",
+      "label": "Fechamento contínuo diante do peito",
+      "timeSeconds": 4.3,
+      "easing": "smootherStep",
+      "anticipation": 0.08,
+      "settle": 0.08,
+      "pose": {
+        "head": { "x": 0.01, "y": 0, "z": 0 },
+        "neck": { "x": 0.005, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": -0.06, "y": 0.18, "z": -0.05 },
+        "rightHand": { "x": 0.08, "y": -0.2, "z": 0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.42, "middle": 0.36, "distal": 0.28, "spread": 0.12 },
+          "index": { "proximal": 0.56, "middle": 0.64, "distal": 0.46, "spread": 0.05 },
+          "middle": { "proximal": 0.6, "middle": 0.68, "distal": 0.5, "spread": 0.01 },
+          "ring": { "proximal": 0.64, "middle": 0.7, "distal": 0.52, "spread": -0.02 },
+          "pinky": { "proximal": 0.66, "middle": 0.72, "distal": 0.54, "spread": -0.05 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.03, "middle": 0.02, "distal": 0.02, "spread": 0.28 },
+          "index": { "proximal": 1.06, "middle": 1.14, "distal": 0.68, "spread": 0.02 },
+          "middle": { "proximal": 1.12, "middle": 1.2, "distal": 0.74, "spread": 0 },
+          "ring": { "proximal": 1.1, "middle": 1.16, "distal": 0.72, "spread": -0.02 },
+          "pinky": { "proximal": 0.04, "middle": 0.05, "distal": 0.04, "spread": -0.1 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.08, "y": 1.23, "z": 0.24 },
+        "rightHandIK": { "enabled": true, "x": -0.16, "y": 1.22, "z": 0.36 }
+      }
+    }
+  ],
+  "facialTracks": [],
+  "metadata": {
+    "chemicalConcept": "Átomo",
+    "signDescription": "REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE. Baseada na descrição publicada em Sousa e Silveira (2011, p. 44).",
+    "movementSequence": "Preparação bimanual → trajetória circular frontal da mão direita em Y horizontal ao redor da mão esquerda esférica (sem interseção) → finalização → retorno neutro.",
+    "facialExpressionsNote": "Expressão neutra mantida provisoriamente por decisão técnica (não linguística); aguarda validação humana.",
+    "handOrientation": "Mão esquerda com palma voltada para dentro/cima (esfera); mão direita horizontal com palma para baixo/dentro.",
+    "fingerConfiguration": "Mão esquerda: 5 dedos curvados em esfera; Mão direita: aproximação de Y horizontal (polegar e mínimo estendidos; indicador, médio e anelar flexionados).",
+    "referenceSource": "Sousa e Silveira (2011), Química Nova na Escola, v. 33, n. 1, p. 44 (https://qnesc.sbq.org.br/online/qnesc33_1/06-PE6709.pdf).",
+    "linguisticValidator": "",
+    "validationStatus": "pending_linguistic_validation"
+  },
+  "thumbnailDataUrl": null,
+  "createdAt": "2026-11-27T14:25:00.000Z",
+  "updatedAt": "2026-11-27T14:25:00.000Z"
+}

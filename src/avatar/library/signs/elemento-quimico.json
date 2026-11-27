@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": "1.2",
+  "id": "quimilibras-experimental-elemento-quimico-01",
+  "name": "ELEMENTO QUÍMICO — ESTUDO EXPERIMENTAL 01",
+  "description": "REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE. Baseada em observação direta do vídeo institucional SinQui / TV INES — Elemento Químico em Libras (https://youtu.be/xkwbcSiLyC0, trecho 00:17.0–00:18.6) [rev1-elemento-quimico].",
+  "category": "Estudos Experimentais",
+  "collection": "Química — Pré-Validação",
+  "isTechnicalDraft": true,
+  "durationSeconds": 3,
+  "loop": true,
+  "keyframes": [
+    {
+      "id": "elemento-quimico-exp-kf-0",
+      "label": "Pose inicial — repouso natural junto ao tronco",
+      "timeSeconds": 0,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": 0.02,
+          "y": 0.06,
+          "z": 0.05
+        },
+        "rightHand": {
+          "x": 0.02,
+          "y": -0.06,
+          "z": -0.05
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.21,
+          "y": 1,
+          "z": 0.15
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.21,
+          "y": 1,
+          "z": 0.15
+        }
+      }
+    },
+    {
+      "id": "elemento-quimico-exp-kf-1",
+      "label": "Elevação bimanual ao peito médio em concha aberta",
+      "timeSeconds": 0.45,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": -0.37,
+          "y": 0.07,
+          "z": 0.02
+        },
+        "rightHand": {
+          "x": -0.4,
+          "y": -0.23,
+          "z": -0.22
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.28,
+            "middle": 0.24,
+            "distal": 0.18,
+            "spread": 0.14
+          },
+          "index": {
+            "proximal": 0.36,
+            "middle": 0.46,
+            "distal": 0.32,
+            "spread": 0.09
+          },
+          "middle": {
+            "proximal": 0.38,
+            "middle": 0.48,
+            "distal": 0.34,
+            "spread": 0.02
+          },
+          "ring": {
+            "proximal": 0.4,
+            "middle": 0.5,
+            "distal": 0.34,
+            "spread": -0.04
+          },
+          "pinky": {
+            "proximal": 0.42,
+            "middle": 0.52,
+            "distal": 0.36,
+            "spread": -0.1
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.28,
+            "middle": 0.24,
+            "distal": 0.18,
+            "spread": 0.14
+          },
+          "index": {
+            "proximal": 0.36,
+            "middle": 0.46,
+            "distal": 0.32,
+            "spread": 0.09
+          },
+          "middle": {
+            "proximal": 0.38,
+            "middle": 0.48,
+            "distal": 0.34,
+            "spread": 0.02
+          },
+          "ring": {
+            "proximal": 0.4,
+            "middle": 0.5,
+            "distal": 0.34,
+            "spread": -0.04
+          },
+          "pinky": {
+            "proximal": 0.42,
+            "middle": 0.52,
+            "distal": 0.36,
+            "spread": -0.1
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.14,
+          "y": 1.26,
+          "z": 0.3
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.14,
+          "y": 1.25,
+          "z": 0.31
+        }
+      }
+    },
+    {
+      "id": "elemento-quimico-exp-kf-2",
+      "label": "Convergência horizontal diante do peito",
+      "timeSeconds": 0.9,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": -0.28,
+          "y": 0.07,
+          "z": -0.07
+        },
+        "rightHand": {
+          "x": -0.28,
+          "y": -0.23,
+          "z": -0.1
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.28,
+            "middle": 0.24,
+            "distal": 0.18,
+            "spread": 0.14
+          },
+          "index": {
+            "proximal": 0.36,
+            "middle": 0.46,
+            "distal": 0.32,
+            "spread": 0.09
+          },
+          "middle": {
+            "proximal": 0.38,
+            "middle": 0.48,
+            "distal": 0.34,
+            "spread": 0.02
+          },
+          "ring": {
+            "proximal": 0.4,
+            "middle": 0.5,
+            "distal": 0.34,
+            "spread": -0.04
+          },
+          "pinky": {
+            "proximal": 0.42,
+            "middle": 0.52,
+            "distal": 0.36,
+            "spread": -0.1
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.28,
+            "middle": 0.24,
+            "distal": 0.18,
+            "spread": 0.14
+          },
+          "index": {
+            "proximal": 0.36,
+            "middle": 0.46,
+            "distal": 0.32,
+            "spread": 0.09
+          },
+          "middle": {
+            "proximal": 0.38,
+            "middle": 0.48,
+            "distal": 0.34,
+            "spread": 0.02
+          },
+          "ring": {
+            "proximal": 0.4,
+            "middle": 0.5,
+            "distal": 0.34,
+            "spread": -0.04
+          },
+          "pinky": {
+            "proximal": 0.42,
+            "middle": 0.52,
+            "distal": 0.36,
+            "spread": -0.1
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.135,
+          "y": 1.29,
+          "z": 0.31
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.135,
+          "y": 1.29,
+          "z": 0.32
+        }
+      }
+    },
+    {
+      "id": "elemento-quimico-exp-kf-3",
+      "label": "Elevação simétrica em esfera/domo diante do peito superior",
+      "timeSeconds": 1.35,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": -0.76,
+          "y": -0.17,
+          "z": 0.11
+        },
+        "rightHand": {
+          "x": -0.73,
+          "y": 0.04,
+          "z": -0.31
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.28,
+            "middle": 0.24,
+            "distal": 0.18,
+            "spread": 0.14
+          },
+          "index": {
+            "proximal": 0.36,
+            "middle": 0.46,
+            "distal": 0.32,
+            "spread": 0.09
+          },
+          "middle": {
+            "proximal": 0.38,
+            "middle": 0.48,
+            "distal": 0.34,
+            "spread": 0.02
+          },
+          "ring": {
+            "proximal": 0.4,
+            "middle": 0.5,
+            "distal": 0.34,
+            "spread": -0.04
+          },
+          "pinky": {
+            "proximal": 0.42,
+            "middle": 0.52,
+            "distal": 0.36,
+            "spread": -0.1
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.28,
+            "middle": 0.24,
+            "distal": 0.18,
+            "spread": 0.14
+          },
+          "index": {
+            "proximal": 0.36,
+            "middle": 0.46,
+            "distal": 0.32,
+            "spread": 0.09
+          },
+          "middle": {
+            "proximal": 0.38,
+            "middle": 0.48,
+            "distal": 0.34,
+            "spread": 0.02
+          },
+          "ring": {
+            "proximal": 0.4,
+            "middle": 0.5,
+            "distal": 0.34,
+            "spread": -0.04
+          },
+          "pinky": {
+            "proximal": 0.42,
+            "middle": 0.52,
+            "distal": 0.36,
+            "spread": -0.1
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.12,
+          "y": 1.375,
+          "z": 0.32
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.12,
+          "y": 1.375,
+          "z": 0.32
+        }
+      }
+    },
+    {
+      "id": "elemento-quimico-exp-kf-4",
+      "label": "Sustentação do volume esférico (conjunto de átomos iguais)",
+      "timeSeconds": 1.85,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": -0.73,
+          "y": -0.17,
+          "z": 0.11
+        },
+        "rightHand": {
+          "x": -0.73,
+          "y": 0.04,
+          "z": -0.31
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.28,
+            "middle": 0.24,
+            "distal": 0.18,
+            "spread": 0.14
+          },
+          "index": {
+            "proximal": 0.36,
+            "middle": 0.46,
+            "distal": 0.32,
+            "spread": 0.09
+          },
+          "middle": {
+            "proximal": 0.38,
+            "middle": 0.48,
+            "distal": 0.34,
+            "spread": 0.02
+          },
+          "ring": {
+            "proximal": 0.4,
+            "middle": 0.5,
+            "distal": 0.34,
+            "spread": -0.04
+          },
+          "pinky": {
+            "proximal": 0.42,
+            "middle": 0.52,
+            "distal": 0.36,
+            "spread": -0.1
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.28,
+            "middle": 0.24,
+            "distal": 0.18,
+            "spread": 0.14
+          },
+          "index": {
+            "proximal": 0.36,
+            "middle": 0.46,
+            "distal": 0.32,
+            "spread": 0.09
+          },
+          "middle": {
+            "proximal": 0.38,
+            "middle": 0.48,
+            "distal": 0.34,
+            "spread": 0.02
+          },
+          "ring": {
+            "proximal": 0.4,
+            "middle": 0.5,
+            "distal": 0.34,
+            "spread": -0.04
+          },
+          "pinky": {
+            "proximal": 0.42,
+            "middle": 0.52,
+            "distal": 0.36,
+            "spread": -0.1
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.12,
+          "y": 1.38,
+          "z": 0.32
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.12,
+          "y": 1.38,
+          "z": 0.32
+        }
+      }
+    },
+    {
+      "id": "elemento-quimico-exp-kf-5",
+      "label": "Início da descida suave ao repouso",
+      "timeSeconds": 2.45,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": -0.04,
+          "y": 0.08,
+          "z": -0.02
+        },
+        "rightHand": {
+          "x": -0.04,
+          "y": -0.08,
+          "z": 0.02
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.16,
+          "y": 1.14,
+          "z": 0.22
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.16,
+          "y": 1.14,
+          "z": 0.22
+        }
+      }
+    },
+    {
+      "id": "elemento-quimico-exp-kf-6",
+      "label": "Retorno contínuo à pose inicial (= 0.00s)",
+      "timeSeconds": 3,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": 0.02,
+          "y": 0.06,
+          "z": 0.05
+        },
+        "rightHand": {
+          "x": 0.02,
+          "y": -0.06,
+          "z": -0.05
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.21,
+          "y": 1,
+          "z": 0.15
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.21,
+          "y": 1,
+          "z": 0.15
+        }
+      }
+    }
+  ],
+  "facialTracks": [],
+  "metadata": {
+    "chemicalConcept": "Elemento químico",
+    "signDescription": "REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE. Baseada na execução bimanual simétrica observada no SinQui / TV INES (https://youtu.be/xkwbcSiLyC0, 00:17.0–00:18.6): convergência diante do peito e elevação em esfera/domo (conjunto de átomos iguais).",
+    "movementSequence": "Repouso natural junto ao tronco → elevação bimanual ao peito médio em concha aberta → convergência horizontal diante do peito → elevação simétrica delimitando esfera/domo no peito superior com breve sustentação → descida suave ao repouso.",
+    "facialExpressionsNote": "Expressão facial neutra e cabeça estável mantidas no avatar 3D (facialTracks: []); ENM definitivas aguardam validação humana.",
+    "handOrientation": "Bimanual simétrica; palmas voltadas para dentro/baixo na convergência inicial e voltadas uma para a outra (para dentro) formando o volume esférico no peito superior.",
+    "fingerConfiguration": "Ambas as mãos em concha aberta / arco esférico (5 dedos levemente afastados e curvados); dedos relaxados no repouso inicial/final.",
+    "referenceSource": "SinQui / TV INES — Elemento Químico em Libras (https://youtu.be/xkwbcSiLyC0, trecho 00:17.0–00:18.6; catálogo oficial https://debasi.ines.gov.br/sinqui-sinal%C3%A1rio-de-qu%C3%ADmica). Ficha B em docs/CURADORIA_ELEMENTO_QUIMICO.md.",
+    "linguisticValidator": "",
+    "validationStatus": "pending_linguistic_validation"
+  },
+  "thumbnailDataUrl": null,
+  "createdAt": "2026-11-27T19:40:00.000Z",
+  "updatedAt": "2026-11-27T19:40:00.000Z"
+}

@@ -1,0 +1,36 @@
+project_id = "quimilibras"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 200
+
+[db]
+port = 54322
+major_version = 15
+
+[realtime]
+enabled = true
+
+[edge_runtime]
+enabled = true
+
+[functions.create-room]
+verify_jwt = false
+
+[functions.join-room]
+verify_jwt = false
+
+[functions.room-state]
+verify_jwt = false
+
+[functions.host-control]
+verify_jwt = false
+
+[functions.submit-answer]
+verify_jwt = false
+
+[functions.cleanup-expired-rooms]
+verify_jwt = false

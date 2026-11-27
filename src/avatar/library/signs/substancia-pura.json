@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": "1.2",
+  "id": "quimilibras-experimental-substancia-pura-01",
+  "name": "SUBSTÂNCIA PURA — ESTUDO EXPERIMENTAL 01",
+  "description": "REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE. Baseada em observação direta do vídeo institucional Projeto Surdos — UFRJ (IBqM) — Glossário: Substância (https://youtu.be/IOv8IGPIhrQ, trecho 00:05.90–00:07.55) [rev1-substancia-pura].",
+  "category": "Estudos Experimentais",
+  "collection": "Química — Pré-Validação",
+  "isTechnicalDraft": true,
+  "durationSeconds": 3,
+  "loop": true,
+  "keyframes": [
+    {
+      "id": "substancia-pura-exp-kf-0",
+      "label": "Pose inicial — repouso natural junto ao tronco",
+      "timeSeconds": 0,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": 0.02,
+          "y": 0.06,
+          "z": 0.05
+        },
+        "rightHand": {
+          "x": 0.02,
+          "y": -0.06,
+          "z": -0.05
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.21,
+          "y": 1,
+          "z": 0.15
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.21,
+          "y": 1,
+          "z": 0.15
+        }
+      }
+    },
+    {
+      "id": "substancia-pura-exp-kf-1",
+      "label": "Elevação da mão direita fechada (S) diante do peito superior",
+      "timeSeconds": 0.55,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": 0.02,
+          "y": 0.06,
+          "z": 0.05
+        },
+        "rightHand": {
+          "x": -0.99,
+          "y": -0.85,
+          "z": -0.58
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.6,
+            "middle": 0.54,
+            "distal": 0.38,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 1.04,
+            "middle": 1.1,
+            "distal": 0.64,
+            "spread": 0.01
+          },
+          "middle": {
+            "proximal": 1.08,
+            "middle": 1.14,
+            "distal": 0.66,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 1.08,
+            "middle": 1.14,
+            "distal": 0.66,
+            "spread": -0.01
+          },
+          "pinky": {
+            "proximal": 1.08,
+            "middle": 1.14,
+            "distal": 0.66,
+            "spread": -0.02
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.21,
+          "y": 1,
+          "z": 0.15
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.02,
+          "y": 1.36,
+          "z": 0.3
+        }
+      }
+    },
+    {
+      "id": "substancia-pura-exp-kf-2",
+      "label": "Deslocamento lateral para a direita com abertura dos dedos em B",
+      "timeSeconds": 1.05,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": 0.02,
+          "y": 0.06,
+          "z": 0.05
+        },
+        "rightHand": {
+          "x": -1.05,
+          "y": -0.71,
+          "z": -0.49
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.56,
+            "middle": 0.48,
+            "distal": 0.32,
+            "spread": -0.14
+          },
+          "index": {
+            "proximal": 0.02,
+            "middle": 0.02,
+            "distal": 0.02,
+            "spread": 0.01
+          },
+          "middle": {
+            "proximal": 0.02,
+            "middle": 0.02,
+            "distal": 0.02,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.02,
+            "middle": 0.02,
+            "distal": 0.02,
+            "spread": -0.01
+          },
+          "pinky": {
+            "proximal": 0.03,
+            "middle": 0.03,
+            "distal": 0.02,
+            "spread": -0.02
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.21,
+          "y": 1,
+          "z": 0.15
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.14,
+          "y": 1.38,
+          "z": 0.31
+        }
+      }
+    },
+    {
+      "id": "substancia-pura-exp-kf-3",
+      "label": "Sustentação em B plano com palma para frente ao lado direito",
+      "timeSeconds": 1.45,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": 0.02,
+          "y": 0.06,
+          "z": 0.05
+        },
+        "rightHand": {
+          "x": -1.05,
+          "y": -0.56,
+          "z": -0.46
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.56,
+            "middle": 0.48,
+            "distal": 0.32,
+            "spread": -0.14
+          },
+          "index": {
+            "proximal": 0.02,
+            "middle": 0.02,
+            "distal": 0.02,
+            "spread": 0.01
+          },
+          "middle": {
+            "proximal": 0.02,
+            "middle": 0.02,
+            "distal": 0.02,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.02,
+            "middle": 0.02,
+            "distal": 0.02,
+            "spread": -0.01
+          },
+          "pinky": {
+            "proximal": 0.03,
+            "middle": 0.03,
+            "distal": 0.02,
+            "spread": -0.02
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.21,
+          "y": 1,
+          "z": 0.15
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.23,
+          "y": 1.39,
+          "z": 0.3
+        }
+      }
+    },
+    {
+      "id": "substancia-pura-exp-kf-4",
+      "label": "Manutenção firme da configuração B (palma para frente)",
+      "timeSeconds": 2,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": 0.02,
+          "y": 0.06,
+          "z": 0.05
+        },
+        "rightHand": {
+          "x": -1.05,
+          "y": -0.56,
+          "z": -0.46
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.56,
+            "middle": 0.48,
+            "distal": 0.32,
+            "spread": -0.14
+          },
+          "index": {
+            "proximal": 0.02,
+            "middle": 0.02,
+            "distal": 0.02,
+            "spread": 0.01
+          },
+          "middle": {
+            "proximal": 0.02,
+            "middle": 0.02,
+            "distal": 0.02,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.02,
+            "middle": 0.02,
+            "distal": 0.02,
+            "spread": -0.01
+          },
+          "pinky": {
+            "proximal": 0.03,
+            "middle": 0.03,
+            "distal": 0.02,
+            "spread": -0.02
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.21,
+          "y": 1,
+          "z": 0.15
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.23,
+          "y": 1.39,
+          "z": 0.3
+        }
+      }
+    },
+    {
+      "id": "substancia-pura-exp-kf-5",
+      "label": "Descida suave da mão direita ao repouso",
+      "timeSeconds": 2.5,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": 0.02,
+          "y": 0.06,
+          "z": 0.05
+        },
+        "rightHand": {
+          "x": -0.04,
+          "y": -0.06,
+          "z": 0.02
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.21,
+          "y": 1,
+          "z": 0.15
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.21,
+          "y": 1.15,
+          "z": 0.21
+        }
+      }
+    },
+    {
+      "id": "substancia-pura-exp-kf-6",
+      "label": "Retorno contínuo à pose inicial (= 0.00s)",
+      "timeSeconds": 3,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": {
+          "x": 0.01,
+          "y": 0,
+          "z": 0
+        },
+        "neck": {
+          "x": 0.005,
+          "y": 0,
+          "z": 0
+        },
+        "leftArm": {
+          "x": 1.12,
+          "y": 0.18,
+          "z": 0.24
+        },
+        "rightArm": {
+          "x": 1.12,
+          "y": -0.18,
+          "z": -0.24
+        },
+        "leftForeArm": {
+          "x": -0.38,
+          "y": 0.38,
+          "z": 0.92
+        },
+        "rightForeArm": {
+          "x": -0.38,
+          "y": -0.38,
+          "z": -0.92
+        },
+        "leftHand": {
+          "x": 0.02,
+          "y": 0.06,
+          "z": 0.05
+        },
+        "rightHand": {
+          "x": 0.02,
+          "y": -0.06,
+          "z": -0.05
+        },
+        "leftFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "rightFingers": {
+          "thumb": {
+            "proximal": 0.18,
+            "middle": 0.16,
+            "distal": 0.12,
+            "spread": 0.04
+          },
+          "index": {
+            "proximal": 0.24,
+            "middle": 0.28,
+            "distal": 0.18,
+            "spread": 0.02
+          },
+          "middle": {
+            "proximal": 0.28,
+            "middle": 0.32,
+            "distal": 0.2,
+            "spread": 0
+          },
+          "ring": {
+            "proximal": 0.32,
+            "middle": 0.36,
+            "distal": 0.22,
+            "spread": -0.02
+          },
+          "pinky": {
+            "proximal": 0.36,
+            "middle": 0.4,
+            "distal": 0.24,
+            "spread": -0.04
+          }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": {
+          "x": 0,
+          "y": 0
+        },
+        "leftHandIK": {
+          "enabled": true,
+          "x": 0.21,
+          "y": 1,
+          "z": 0.15
+        },
+        "rightHandIK": {
+          "enabled": true,
+          "x": -0.21,
+          "y": 1,
+          "z": 0.15
+        }
+      }
+    }
+  ],
+  "facialTracks": [],
+  "metadata": {
+    "chemicalConcept": "Substância pura",
+    "signDescription": "REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE. Baseada na execução unimanual observada no Projeto Surdos — UFRJ (https://youtu.be/IOv8IGPIhrQ, 00:05.90–00:07.55), confrontada com SinQui / TV INES — Substância Simples (https://youtu.be/Vbjc9YA1wZw).",
+    "movementSequence": "Repouso natural junto ao tronco → elevação da mão direita fechada em S diante do peito superior → deslocamento horizontal fluido para a direita com abertura dos dedos em B → sustentação firme em B com palma voltada para frente ao lado direito → descida suave ao repouso (mão esquerda relaxada ao lado do corpo).",
+    "facialExpressionsNote": "Expressão facial neutra e cabeça estável mantidas no avatar 3D (facialTracks: []); ENM definitivas aguardam validação humana.",
+    "handOrientation": "Unimanual (mão direita ativa); inicia fechada em S diante do peito superior e abre-se em B plano com palma voltada estritamente para frente e dedos verticais.",
+    "fingerConfiguration": "Mão direita transita de S (punho fechado) para B (4 dedos unidos e estendidos verticalmente, polegar recolhido junto à palma); mão esquerda em repouso natural.",
+    "referenceSource": "Projeto Surdos — UFRJ / IBqM, [Glossário] - Substância (https://youtu.be/IOv8IGPIhrQ, trecho 00:05.90–00:07.55); referência complementar SinQui / TV INES — Substância Simples (https://youtu.be/Vbjc9YA1wZw, 00:16.95–00:18.15). Ficha B em docs/CURADORIA_SUBSTANCIA_PURA.md.",
+    "linguisticValidator": "",
+    "validationStatus": "pending_linguistic_validation"
+  },
+  "thumbnailDataUrl": null,
+  "createdAt": "2026-11-27T20:05:00.000Z",
+  "updatedAt": "2026-11-27T20:05:00.000Z"
+}

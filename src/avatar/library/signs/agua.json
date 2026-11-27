@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "1.2",
+  "id": "quimilibras-experimental-agua-01",
+  "name": "ÁGUA — ESTUDO EXPERIMENTAL 01",
+  "description": "REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE. Baseada na Ficha Técnica B (docs/CURADORIA_AGUA.md: INES / Capovilla & Raphael) [rev2-agua].",
+  "category": "Estudos Experimentais",
+  "collection": "Química — Pré-Validação",
+  "isTechnicalDraft": true,
+  "durationSeconds": 3.1,
+  "loop": true,
+  "keyframes": [
+    {
+      "id": "agua-exp-kf-0",
+      "label": "Pose inicial (repouso natural diante do tronco/quadril)",
+      "timeSeconds": 0,
+      "easing": "smootherStep",
+      "anticipation": 0.06,
+      "settle": 0.06,
+      "pose": {
+        "head": { "x": 0, "y": 0, "z": 0 },
+        "neck": { "x": 0, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": 0.02, "y": 0.06, "z": 0.05 },
+        "rightHand": { "x": -0.12, "y": -0.06, "z": -0.08 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.2, "middle": 0.16, "distal": 0.12, "spread": 0.05 },
+          "index": { "proximal": 0.22, "middle": 0.26, "distal": 0.16, "spread": 0.02 },
+          "middle": { "proximal": 0.26, "middle": 0.3, "distal": 0.18, "spread": 0 },
+          "ring": { "proximal": 0.3, "middle": 0.34, "distal": 0.22, "spread": -0.02 },
+          "pinky": { "proximal": 0.34, "middle": 0.36, "distal": 0.24, "spread": -0.04 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.12, "middle": 0.1, "distal": 0.08, "spread": 0.14 },
+          "index": { "proximal": 0.16, "middle": 0.18, "distal": 0.12, "spread": 0.02 },
+          "middle": { "proximal": 0.48, "middle": 0.54, "distal": 0.36, "spread": 0 },
+          "ring": { "proximal": 0.52, "middle": 0.58, "distal": 0.38, "spread": -0.02 },
+          "pinky": { "proximal": 0.56, "middle": 0.62, "distal": 0.4, "spread": -0.04 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.22, "y": 0.99, "z": 0.14 },
+        "rightHandIK": { "enabled": true, "x": -0.17, "y": 1.08, "z": 0.19 }
+      }
+    },
+    {
+      "id": "agua-exp-kf-1",
+      "label": "Apoio do polegar no queixo (configuração L abaixo do nariz)",
+      "timeSeconds": 0.55,
+      "easing": "smootherStep",
+      "anticipation": 0.06,
+      "settle": 0.06,
+      "pose": {
+        "head": { "x": 0, "y": 0, "z": 0 },
+        "neck": { "x": 0, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": 0.02, "y": 0.06, "z": 0.05 },
+        "rightHand": { "x": -0.45, "y": 0.45, "z": -0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.2, "middle": 0.16, "distal": 0.12, "spread": 0.05 },
+          "index": { "proximal": 0.22, "middle": 0.26, "distal": 0.16, "spread": 0.02 },
+          "middle": { "proximal": 0.26, "middle": 0.3, "distal": 0.18, "spread": 0 },
+          "ring": { "proximal": 0.3, "middle": 0.34, "distal": 0.22, "spread": -0.02 },
+          "pinky": { "proximal": 0.34, "middle": 0.36, "distal": 0.24, "spread": -0.04 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.28 },
+          "index": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.02 },
+          "middle": { "proximal": 1.08, "middle": 1.16, "distal": 0.72, "spread": 0 },
+          "ring": { "proximal": 1.12, "middle": 1.18, "distal": 0.74, "spread": -0.02 },
+          "pinky": { "proximal": 1.14, "middle": 1.2, "distal": 0.76, "spread": -0.04 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.22, "y": 0.99, "z": 0.14 },
+        "rightHandIK": { "enabled": true, "x": -0.045, "y": 1.425, "z": 0.242 }
+      }
+    },
+    {
+      "id": "agua-exp-kf-2",
+      "label": "1ª batida — Flexão do indicador na altura da boca/queixo",
+      "timeSeconds": 0.88,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": { "x": 0, "y": 0, "z": 0 },
+        "neck": { "x": 0, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": 0.02, "y": 0.06, "z": 0.05 },
+        "rightHand": { "x": -0.45, "y": 0.45, "z": -0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.2, "middle": 0.16, "distal": 0.12, "spread": 0.05 },
+          "index": { "proximal": 0.22, "middle": 0.26, "distal": 0.16, "spread": 0.02 },
+          "middle": { "proximal": 0.26, "middle": 0.3, "distal": 0.18, "spread": 0 },
+          "ring": { "proximal": 0.3, "middle": 0.34, "distal": 0.22, "spread": -0.02 },
+          "pinky": { "proximal": 0.34, "middle": 0.36, "distal": 0.24, "spread": -0.04 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.28 },
+          "index": { "proximal": 0.65, "middle": 0.15, "distal": 0.04, "spread": 0.02 },
+          "middle": { "proximal": 1.08, "middle": 1.16, "distal": 0.72, "spread": 0 },
+          "ring": { "proximal": 1.12, "middle": 1.18, "distal": 0.74, "spread": -0.02 },
+          "pinky": { "proximal": 1.14, "middle": 1.2, "distal": 0.76, "spread": -0.04 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.22, "y": 0.99, "z": 0.14 },
+        "rightHandIK": { "enabled": true, "x": -0.045, "y": 1.425, "z": 0.242 }
+      }
+    },
+    {
+      "id": "agua-exp-kf-3",
+      "label": "1º retorno — Extensão do indicador",
+      "timeSeconds": 1.2,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": { "x": 0, "y": 0, "z": 0 },
+        "neck": { "x": 0, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": 0.02, "y": 0.06, "z": 0.05 },
+        "rightHand": { "x": -0.45, "y": 0.45, "z": -0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.2, "middle": 0.16, "distal": 0.12, "spread": 0.05 },
+          "index": { "proximal": 0.22, "middle": 0.26, "distal": 0.16, "spread": 0.02 },
+          "middle": { "proximal": 0.26, "middle": 0.3, "distal": 0.18, "spread": 0 },
+          "ring": { "proximal": 0.3, "middle": 0.34, "distal": 0.22, "spread": -0.02 },
+          "pinky": { "proximal": 0.34, "middle": 0.36, "distal": 0.24, "spread": -0.04 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.28 },
+          "index": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.02 },
+          "middle": { "proximal": 1.08, "middle": 1.16, "distal": 0.72, "spread": 0 },
+          "ring": { "proximal": 1.12, "middle": 1.18, "distal": 0.74, "spread": -0.02 },
+          "pinky": { "proximal": 1.14, "middle": 1.2, "distal": 0.76, "spread": -0.04 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.22, "y": 0.99, "z": 0.14 },
+        "rightHandIK": { "enabled": true, "x": -0.045, "y": 1.425, "z": 0.242 }
+      }
+    },
+    {
+      "id": "agua-exp-kf-4",
+      "label": "2ª batida — Flexão do indicador",
+      "timeSeconds": 1.52,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": { "x": 0, "y": 0, "z": 0 },
+        "neck": { "x": 0, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": 0.02, "y": 0.06, "z": 0.05 },
+        "rightHand": { "x": -0.45, "y": 0.45, "z": -0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.2, "middle": 0.16, "distal": 0.12, "spread": 0.05 },
+          "index": { "proximal": 0.22, "middle": 0.26, "distal": 0.16, "spread": 0.02 },
+          "middle": { "proximal": 0.26, "middle": 0.3, "distal": 0.18, "spread": 0 },
+          "ring": { "proximal": 0.3, "middle": 0.34, "distal": 0.22, "spread": -0.02 },
+          "pinky": { "proximal": 0.34, "middle": 0.36, "distal": 0.24, "spread": -0.04 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.28 },
+          "index": { "proximal": 0.65, "middle": 0.15, "distal": 0.04, "spread": 0.02 },
+          "middle": { "proximal": 1.08, "middle": 1.16, "distal": 0.72, "spread": 0 },
+          "ring": { "proximal": 1.12, "middle": 1.18, "distal": 0.74, "spread": -0.02 },
+          "pinky": { "proximal": 1.14, "middle": 1.2, "distal": 0.76, "spread": -0.04 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.22, "y": 0.99, "z": 0.14 },
+        "rightHandIK": { "enabled": true, "x": -0.045, "y": 1.425, "z": 0.242 }
+      }
+    },
+    {
+      "id": "agua-exp-kf-5",
+      "label": "2º retorno — Extensão do indicador",
+      "timeSeconds": 1.84,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": { "x": 0, "y": 0, "z": 0 },
+        "neck": { "x": 0, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": 0.02, "y": 0.06, "z": 0.05 },
+        "rightHand": { "x": -0.45, "y": 0.45, "z": -0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.2, "middle": 0.16, "distal": 0.12, "spread": 0.05 },
+          "index": { "proximal": 0.22, "middle": 0.26, "distal": 0.16, "spread": 0.02 },
+          "middle": { "proximal": 0.26, "middle": 0.3, "distal": 0.18, "spread": 0 },
+          "ring": { "proximal": 0.3, "middle": 0.34, "distal": 0.22, "spread": -0.02 },
+          "pinky": { "proximal": 0.34, "middle": 0.36, "distal": 0.24, "spread": -0.04 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.28 },
+          "index": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.02 },
+          "middle": { "proximal": 1.08, "middle": 1.16, "distal": 0.72, "spread": 0 },
+          "ring": { "proximal": 1.12, "middle": 1.18, "distal": 0.74, "spread": -0.02 },
+          "pinky": { "proximal": 1.14, "middle": 1.2, "distal": 0.76, "spread": -0.04 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.22, "y": 0.99, "z": 0.14 },
+        "rightHandIK": { "enabled": true, "x": -0.045, "y": 1.425, "z": 0.242 }
+      }
+    },
+    {
+      "id": "agua-exp-kf-6",
+      "label": "3ª batida — Flexão do indicador",
+      "timeSeconds": 2.16,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": { "x": 0, "y": 0, "z": 0 },
+        "neck": { "x": 0, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": 0.02, "y": 0.06, "z": 0.05 },
+        "rightHand": { "x": -0.45, "y": 0.45, "z": -0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.2, "middle": 0.16, "distal": 0.12, "spread": 0.05 },
+          "index": { "proximal": 0.22, "middle": 0.26, "distal": 0.16, "spread": 0.02 },
+          "middle": { "proximal": 0.26, "middle": 0.3, "distal": 0.18, "spread": 0 },
+          "ring": { "proximal": 0.3, "middle": 0.34, "distal": 0.22, "spread": -0.02 },
+          "pinky": { "proximal": 0.34, "middle": 0.36, "distal": 0.24, "spread": -0.04 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.28 },
+          "index": { "proximal": 0.65, "middle": 0.15, "distal": 0.04, "spread": 0.02 },
+          "middle": { "proximal": 1.08, "middle": 1.16, "distal": 0.72, "spread": 0 },
+          "ring": { "proximal": 1.12, "middle": 1.18, "distal": 0.74, "spread": -0.02 },
+          "pinky": { "proximal": 1.14, "middle": 1.2, "distal": 0.76, "spread": -0.04 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.22, "y": 0.99, "z": 0.14 },
+        "rightHandIK": { "enabled": true, "x": -0.045, "y": 1.425, "z": 0.242 }
+      }
+    },
+    {
+      "id": "agua-exp-kf-7",
+      "label": "3º retorno — Extensão final no queixo",
+      "timeSeconds": 2.48,
+      "easing": "smootherStep",
+      "anticipation": 0.04,
+      "settle": 0.04,
+      "pose": {
+        "head": { "x": 0, "y": 0, "z": 0 },
+        "neck": { "x": 0, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": 0.02, "y": 0.06, "z": 0.05 },
+        "rightHand": { "x": -0.45, "y": 0.45, "z": -0.1 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.2, "middle": 0.16, "distal": 0.12, "spread": 0.05 },
+          "index": { "proximal": 0.22, "middle": 0.26, "distal": 0.16, "spread": 0.02 },
+          "middle": { "proximal": 0.26, "middle": 0.3, "distal": 0.18, "spread": 0 },
+          "ring": { "proximal": 0.3, "middle": 0.34, "distal": 0.22, "spread": -0.02 },
+          "pinky": { "proximal": 0.34, "middle": 0.36, "distal": 0.24, "spread": -0.04 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.28 },
+          "index": { "proximal": 0.02, "middle": 0.02, "distal": 0.01, "spread": 0.02 },
+          "middle": { "proximal": 1.08, "middle": 1.16, "distal": 0.72, "spread": 0 },
+          "ring": { "proximal": 1.12, "middle": 1.18, "distal": 0.74, "spread": -0.02 },
+          "pinky": { "proximal": 1.14, "middle": 1.2, "distal": 0.76, "spread": -0.04 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.22, "y": 0.99, "z": 0.14 },
+        "rightHandIK": { "enabled": true, "x": -0.045, "y": 1.425, "z": 0.242 }
+      }
+    },
+    {
+      "id": "agua-exp-kf-8",
+      "label": "Retorno frontal suave à pose inicial",
+      "timeSeconds": 3.1,
+      "easing": "smootherStep",
+      "anticipation": 0.06,
+      "settle": 0.06,
+      "pose": {
+        "head": { "x": 0, "y": 0, "z": 0 },
+        "neck": { "x": 0, "y": 0, "z": 0 },
+        "leftArm": { "x": 1.12, "y": 0.18, "z": 0.24 },
+        "rightArm": { "x": 1.12, "y": -0.18, "z": -0.24 },
+        "leftForeArm": { "x": -0.38, "y": 0.38, "z": 0.92 },
+        "rightForeArm": { "x": -0.38, "y": -0.38, "z": -0.92 },
+        "leftHand": { "x": 0.02, "y": 0.06, "z": 0.05 },
+        "rightHand": { "x": -0.12, "y": -0.06, "z": -0.08 },
+        "leftFingers": {
+          "thumb": { "proximal": 0.2, "middle": 0.16, "distal": 0.12, "spread": 0.05 },
+          "index": { "proximal": 0.22, "middle": 0.26, "distal": 0.16, "spread": 0.02 },
+          "middle": { "proximal": 0.26, "middle": 0.3, "distal": 0.18, "spread": 0 },
+          "ring": { "proximal": 0.3, "middle": 0.34, "distal": 0.22, "spread": -0.02 },
+          "pinky": { "proximal": 0.34, "middle": 0.36, "distal": 0.24, "spread": -0.04 }
+        },
+        "rightFingers": {
+          "thumb": { "proximal": 0.12, "middle": 0.1, "distal": 0.08, "spread": 0.14 },
+          "index": { "proximal": 0.16, "middle": 0.18, "distal": 0.12, "spread": 0.02 },
+          "middle": { "proximal": 0.48, "middle": 0.54, "distal": 0.36, "spread": 0 },
+          "ring": { "proximal": 0.52, "middle": 0.58, "distal": 0.38, "spread": -0.02 },
+          "pinky": { "proximal": 0.56, "middle": 0.62, "distal": 0.4, "spread": -0.04 }
+        },
+        "face": {
+          "browsUp": 0,
+          "browsDown": 0,
+          "eyesClose": 0,
+          "eyesWide": 0,
+          "squint": 0,
+          "smileClose": 0,
+          "smileOpen": 0,
+          "mouthOpen": 0,
+          "cheeksPuff": 0,
+          "lipsPucker": 0,
+          "mouthSad": 0
+        },
+        "eyes": { "x": 0, "y": 0 },
+        "leftHandIK": { "enabled": true, "x": 0.22, "y": 0.99, "z": 0.14 },
+        "rightHandIK": { "enabled": true, "x": -0.17, "y": 1.08, "z": 0.19 }
+      }
+    }
+  ],
+  "facialTracks": [],
+  "metadata": {
+    "chemicalConcept": "Água",
+    "signDescription": "REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE. Baseada na Ficha Técnica B (docs/CURADORIA_AGUA.md: INES / Capovilla & Raphael).",
+    "movementSequence": "Elevação unimanual da mão direita em configuração L até o queixo → 3 batidinhas ritmadas (flexão/extensão) da falange proximal do indicador na altura da boca/queixo com polegar estacionário no queixo → retorno frontal suave.",
+    "facialExpressionsNote": "Expressão facial neutra e cabeça ereta/estável mantidas provisoriamente (verbete lexical isolado); aguarda validação humana.",
+    "handOrientation": "Unimanual (mão direita ativa com palma voltada para a esquerda/dentro; braço esquerdo em repouso natural ao lado do corpo).",
+    "fingerConfiguration": "Mão direita em configuração L: polegar estendido e abduzido (~90°), indicador estendido na vertical oscilando na articulação proximal (0.02 a 0.65 rad); médio, anelar e mínimo flexionados sobre a palma.",
+    "referenceSource": "Dicionário Digital de Libras do INES (https://www.gov.br/ines); Capovilla, Raphael & Mauricio (Novo Deit-Libras, EDUSP); Glossário Letras-Libras UFSC; Sousa & Silveira (2011, QNEsc v. 33, n. 1, p. 37–46).",
+    "linguisticValidator": "",
+    "validationStatus": "pending_linguistic_validation"
+  },
+  "thumbnailDataUrl": null,
+  "createdAt": "2026-11-27T15:08:00.000Z",
+  "updatedAt": "2026-11-27T15:25:00.000Z"
+}
