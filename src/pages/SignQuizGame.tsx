@@ -24,8 +24,8 @@ import type { AvatarAnimationClip } from '@/avatar/types'
 import {
   LIBRAS_SIGN_REGISTRY,
   type LibrasSignCatalogEntry,
-  type LibrasSignId,
 } from '@/avatar/library/registry'
+import { SIGN_HINTS } from '@/avatar/library/signHints'
 import { loadLibrasSign } from '@/avatar/library/signLoader'
 import type { AvatarCameraPreset } from '@/components/game/LibrasAvatar3D'
 import { cn } from '@/utils/cn'
@@ -37,23 +37,6 @@ const BEST_SCORE_KEY = 'quimilibras_best_sign_quiz'
 const POINTS_NO_HINT = 100
 const POINTS_WITH_HINT = 70
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const
-
-const SIGN_HINTS: Record<LibrasSignId, string> = {
-  atomo:
-    "É o menor 'tijolinho' básico que forma toda a matéria ao nosso redor, com núcleo e elétrons girando em volta.",
-  agua: 'Líquido essencial à vida (H₂O), presente na chuva, nos rios e no nosso corpo.',
-  molecula:
-    'Surge quando dois ou mais átomos se juntam e formam um grupo unido, como o oxigênio que respiramos.',
-  'ligacao-quimica': "É a 'cola' ou força que mantém os átomos presos uns aos outros.",
-  'tabela-periodica':
-    'É o grande quadro organizado em linhas e colunas que reúne todos os elementos conhecidos.',
-  'reacao-quimica':
-    'Acontece quando substâncias se transformam em outras novas — como o ferro enferrujando ou um bolo assando.',
-  'elemento-quimico':
-    'É um tipo específico de átomo com identidade própria, como o Ouro, o Ferro ou o Oxigênio.',
-  'substancia-pura':
-    'É um material formado por um único tipo de componente, sem mistura com outras coisas.',
-}
 
 interface QuizRound {
   target: LibrasSignCatalogEntry

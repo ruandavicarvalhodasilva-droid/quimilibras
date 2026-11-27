@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   CheckCircle2,
+  Lightbulb,
   Loader2,
   RefreshCw,
   Send,
@@ -15,6 +16,7 @@ import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { LibrasMediaFrame } from '@/components/game/LibrasMediaFrame'
 import { LiveCountdown } from '@/components/multiplayer/LiveCountdown'
+import { resolveExperimentalSignIdFromTexts, SIGN_HINTS } from '@/avatar/library/signHints'
 import { buildPresentationDeck } from '@/utils/presentation'
 import { formatPinDisplay } from '@/utils/multiplayerValidation'
 import type { RoomStateResponse } from '@/types/multiplayer'
@@ -45,6 +47,7 @@ export function ParticipantLiveMatch({
 }: ParticipantLiveMatchProps) {
   const { room, participants, totalQuestions, participantAnswer } = roomState
   const [pendingOption, setPendingOption] = useState<number | null>(null)
+  const [hintVisible, setHintVisible] = useState(false)
 
   const deck = useMemo(
     () => buildPresentationDeck(room.game_mode, room.difficulty),
@@ -52,20 +55,36 @@ export function ParticipantLiveMatch({
   )
   const slide = deck[room.current_question_index] ?? deck[0]
 
+  useEffect(() => {
+    setHintVisible(false)
+  }, [slide?.id])
+
   const myRankIndex = participants.findIndex((p) => p.id === participantId)
   const myPosition = myRankIndex >= 0 ? myRankIndex + 1 : null
   const myRow = myRankIndex >= 0 ? participants[myRankIndex] : null
 
   if (!slide) return null
 
+  const conceptCandidates = [
+    slide.concept,
+    slide.media?.curation?.concept,
+    slide.topic,
+    slide.options[slide.correctIndex],
+  ]
+  const matchedSignId =
+    slide.kind === 'libras' ? resolveExperimentalSignIdFromTexts(...conceptCandidates) : null
+  const isMediaRevealed = room.is_answer_revealed || room.is_explanation_visible
+
   const hasVerifiedLibrasMedia =
     slide.kind === 'libras' &&
     slide.media?.status === 'verified' &&
     Boolean(slide.media.url)
   const displayedPrompt =
-    slide.kind === 'libras' && !hasVerifiedLibrasMedia && slide.curationPrompt
-      ? slide.curationPrompt
-      : slide.prompt
+    slide.kind === 'libras' && matchedSignId
+      ? 'Observe o sinal em Libras executado pelo avatar 3D. Qual conceito químico está sendo representado?'
+      : slide.kind === 'libras' && !hasVerifiedLibrasMedia && slide.curationPrompt
+        ? slide.curationPrompt
+        : slide.prompt
 
   const alreadyAnswered = participantAnswer !== null && participantAnswer !== undefined
   const selectedAnswer = participantAnswer?.selected_answer ?? null
@@ -151,20 +170,50 @@ export function ParticipantLiveMatch({
           <div className="mb-4">
             <LibrasMediaFrame
               media={slide.media}
-              conceptHint={slide.topic}
+              conceptHint={slide.concept ?? slide.topic}
+              conceptCandidates={conceptCandidates}
+              revealed={isMediaRevealed}
               defaultShowCaptions
               compact
             />
           </div>
         )}
 
-        <Badge variant={slide.kind === 'libras' ? 'libras' : 'chemistry'}>
-          {slide.topic}
-        </Badge>
+        {(slide.kind !== 'libras' || room.is_answer_revealed) && (
+          <Badge variant={slide.kind === 'libras' ? 'libras' : 'chemistry'}>
+            {slide.topic}
+          </Badge>
+        )}
 
         <h1 className="mt-3 text-lg font-bold leading-snug text-slate-50 sm:text-xl">
           {displayedPrompt}
         </h1>
+
+        {matchedSignId && !room.is_answer_revealed && (
+          <div className="mt-3">
+            {!hintVisible ? (
+              <button
+                type="button"
+                onClick={() => setHintVisible(true)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-500/20"
+              >
+                <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
+                Ver dica
+              </button>
+            ) : (
+              <div
+                role="note"
+                className="flex items-start gap-2 rounded-xl border border-amber-400/35 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-100 sm:text-sm"
+              >
+                <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <div>
+                  <span className="font-bold text-amber-200">Dica acessível: </span>
+                  {SIGN_HINTS[matchedSignId]}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Botões grandes e táteis para celular */}
         <div className="mt-5 grid gap-3">

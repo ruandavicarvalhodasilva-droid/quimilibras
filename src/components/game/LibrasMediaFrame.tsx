@@ -23,60 +23,22 @@ import {
   type LibrasMediaAsset,
 } from '@/types/game'
 import type { AvatarAnimationClip } from '@/avatar/types'
-import { LIBRAS_SIGN_REGISTRY, type LibrasSignId } from '@/avatar/library/registry'
 import { loadLibrasSign } from '@/avatar/library/signLoader'
+import { resolveExperimentalSignIdFromTexts } from '@/avatar/library/signHints'
 import { Badge } from '@/components/ui/badge'
 
 const LibrasAvatar3D = lazy(() => import('@/components/game/LibrasAvatar3D'))
 const EXPERIMENTAL_NOTICE = 'REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE.'
 
-function slugifyConcept(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\([^)]*\)/g, ' ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
-function resolveExperimentalSignId(
-  media: LibrasMediaAsset,
-  conceptHint?: string,
-): LibrasSignId | null {
-  const candidates = [media.curation?.concept, conceptHint].filter(
-    (v): v is string => Boolean(v && v.trim()),
-  )
-
-  for (const raw of candidates) {
-    const slug = slugifyConcept(raw)
-    if (!slug) continue
-
-    const exact = LIBRAS_SIGN_REGISTRY.find(
-      (entry) =>
-        entry.availability === 'ready_experimental' &&
-        (entry.id === slug || slugifyConcept(entry.concept) === slug),
-    )
-    if (exact) return exact.id
-
-    // Match parcial controlado (ex.: "Átomos" -> "atomo", "Água (H2O)" -> "agua")
-    const fuzzy = LIBRAS_SIGN_REGISTRY.find((entry) => {
-      if (entry.availability !== 'ready_experimental') return false
-      const entrySlug = slugifyConcept(entry.concept)
-      return slug.startsWith(entrySlug) || entrySlug.startsWith(slug)
-    })
-    if (fuzzy) return fuzzy.id
-  }
-
-  return null
-}
-
 interface LibrasMediaFrameProps {
   media: LibrasMediaAsset
   conceptHint?: string
+  /** Textos adicionais para mapear o sinal 3D (ex.: conceito, eixo plural/singular, resposta correta) */
+  conceptCandidates?: (string | null | undefined)[]
   defaultShowCaptions?: boolean
   compact?: boolean
+  /** Quando false (pergunta ainda ativa), oculta Legenda CC, metadados e badges que entregariam a resposta */
+  revealed?: boolean
 }
 
 const SPEED_OPTIONS = [0.75, 1, 1.25] as const
@@ -109,8 +71,10 @@ function getCurationStatusBadge(status?: LibrasCurationStatus): string {
 export function LibrasMediaFrame({
   media,
   conceptHint,
+  conceptCandidates,
   defaultShowCaptions = true,
   compact = false,
+  revealed = true,
 }: LibrasMediaFrameProps) {
   const [showCaptions, setShowCaptions] = useState(defaultShowCaptions)
   const [speedIndex, setSpeedIndex] = useState<number>(1) // 1.0x
@@ -127,9 +91,18 @@ export function LibrasMediaFrame({
   const isIframe = Boolean(activeUrl && isEmbedIframeUrl(activeUrl))
   const currentSpeed = SPEED_OPTIONS[speedIndex]
 
+  const candidatesKey = (conceptCandidates ?? []).filter(Boolean).join('|')
   const matchedSignId = useMemo(
-    () => (canRenderVideo ? null : resolveExperimentalSignId(media, conceptHint)),
-    [canRenderVideo, conceptHint, media],
+    () =>
+      canRenderVideo
+        ? null
+        : resolveExperimentalSignIdFromTexts(
+            media.curation?.concept,
+            conceptHint,
+            ...(conceptCandidates ?? []),
+          ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [canRenderVideo, conceptHint, media.curation?.concept, candidatesKey],
   )
   const useExperimentalAvatar = !canRenderVideo && matchedSignId !== null
 
@@ -278,15 +251,17 @@ export function LibrasMediaFrame({
             </>
           )}
 
-          <button
-            type="button"
-            onClick={() => setShowCaptions((prev) => !prev)}
-            aria-pressed={showCaptions}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition-colors hover:bg-white/10 cursor-pointer"
-          >
-            <Captions className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-            CC {showCaptions ? 'Ligada' : 'Oculta'}
-          </button>
+          {revealed && (
+            <button
+              type="button"
+              onClick={() => setShowCaptions((prev) => !prev)}
+              aria-pressed={showCaptions}
+              className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition-colors hover:bg-white/10 cursor-pointer"
+            >
+              <Captions className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+              CC {showCaptions ? 'Ligada' : 'Oculta'}
+            </button>
+          )}
         </div>
       </div>
 
@@ -395,25 +370,27 @@ export function LibrasMediaFrame({
               QUIMILIBRAS não inventa sinais nem exibe gestos improvisados.
             </p>
 
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-              {conceptHint && (
-                <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-[var(--font-mono)] text-xs text-cyan-200">
-                  Eixo: {conceptHint}
-                </span>
-              )}
-              {curation && (
-                <span className="inline-flex items-center gap-1 rounded-lg border border-violet-400/25 bg-violet-500/10 px-2.5 py-1 text-xs text-violet-200">
-                  <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
-                  {curation.linguisticValidation}
-                </span>
-              )}
-            </div>
+            {revealed && (
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                {conceptHint && (
+                  <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-[var(--font-mono)] text-xs text-cyan-200">
+                    Eixo: {conceptHint}
+                  </span>
+                )}
+                {curation && (
+                  <span className="inline-flex items-center gap-1 rounded-lg border border-violet-400/25 bg-violet-500/10 px-2.5 py-1 text-xs text-violet-200">
+                    <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
+                    {curation.linguisticValidation}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>
 
-      {/* Legenda explicativa (CC), autoria, licença, variações regionais e fonte */}
-      {showCaptions && (
+      {/* Legenda explicativa (CC), autoria, licença, variações regionais e fonte (exibida apenas após revelação) */}
+      {revealed && showCaptions && (
         <div className="space-y-2 border-t border-white/10 bg-[#0B1730]/95 px-4 py-3 text-xs sm:text-sm">
           <p className="leading-relaxed text-slate-200">
             <span className="mr-1.5 font-semibold text-cyan-300">Legenda (CC):</span>

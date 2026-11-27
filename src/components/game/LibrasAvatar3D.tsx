@@ -642,106 +642,109 @@ export function LibrasAvatar3D({
 
   return (
     <div
-      className={`relative isolate overflow-hidden rounded-2xl border border-white/12 shadow-xl ${className}`}
+      className={`relative isolate flex flex-col overflow-hidden rounded-2xl border border-white/12 shadow-xl ${className}`}
       style={{ backgroundColor: bgColor }}
     >
-      <AvatarErrorBoundary
-        key={retryKey}
-        onRetry={() => {
-          setLoaded(false)
-          setContextLost(false)
-          setRetryKey((k) => k + 1)
-        }}
-      >
-        <Canvas
-          dpr={[1, maxDpr]}
-          resize={{ scroll: false, debounce: { scroll: 150, resize: 150 } }}
-          camera={{
-            position: CAMERA_PRESETS['waist-up'].position,
-            fov: 32,
-            near: 0.1,
-            far: 20,
-          }}
-          gl={{
-            antialias: true,
-            powerPreference: 'default',
-            preserveDrawingBuffer: Boolean(onRegisterCapture),
+      <div className="relative min-h-0 flex-1">
+        <AvatarErrorBoundary
+          key={retryKey}
+          onRetry={() => {
+            setLoaded(false)
+            setContextLost(false)
+            setRetryKey((k) => k + 1)
           }}
         >
-          <color attach="background" args={[bgColor]} />
-
-          <hemisphereLight args={['#f8fafc', '#94a3b8', 1.15]} />
-          <directionalLight position={[1.4, 2.4, 2.2]} intensity={1.65} color="#fffaf0" />
-          <directionalLight position={[-1.6, 1.8, 1.4]} intensity={0.75} color="#dbeafe" />
-          <directionalLight position={[0, 1.9, -1.8]} intensity={0.55} color="#e2e8f0" />
-
-          <Suspense fallback={null}>
-            <AvatarScene
-              modelUrl={modelUrl}
-              pose={pose}
-              animationClip={animationClip}
-              playbackTime={playbackTime}
-              isPlaying={isPlaying}
-              speed={speed}
-              smoothDamping={smoothDamping}
-              eyeTrackingEnabled={eyeTrackingEnabled}
-              selectedPart={selectedPart}
-              showJointSelectors={showJointSelectors}
-              gizmoMode={gizmoMode}
-              onSelectPart={onSelectPart}
-              onGizmoDragStateChange={setGizmoDragging}
-              onGizmoDragStart={onGizmoDragStart}
-              onGizmoTransformIK={onGizmoTransformIK}
-              onGizmoRotatePart={onGizmoRotatePart}
-              onRigReady={handleRigReady}
-            />
-          </Suspense>
-
-          <WebGLContextGuard
-            onContextLost={() => setContextLost(true)}
-            onContextRestored={() => setContextLost(false)}
-          />
-          <CaptureBridge onRegisterCapture={onRegisterCapture} />
-          <CameraController
-            preset={cameraPreset}
-            resetSignal={resetSignal}
-            enabled={!gizmoDragging}
-          />
-        </Canvas>
-      </AvatarErrorBoundary>
-
-      {!loaded && !contextLost && <LoadingOverlay />}
-
-      {contextLost && (
-        <div
-          role="alert"
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/90 p-5 text-center text-slate-100"
-        >
-          <p className="text-sm font-semibold text-amber-300">
-            Contexto gráfico 3D pausado pelo navegador
-          </p>
-          <p className="mt-1 max-w-xs text-xs text-slate-300">
-            Toque abaixo para restaurar o avatar 3D sem perder seu progresso.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setContextLost(false)
-              setLoaded(false)
-              setRetryKey((k) => k + 1)
+          <Canvas
+            dpr={[1, maxDpr]}
+            resize={{ scroll: false, debounce: { scroll: 150, resize: 150 } }}
+            camera={{
+              position: CAMERA_PRESETS['waist-up'].position,
+              fov: 32,
+              near: 0.1,
+              far: 20,
             }}
-            className="mt-3 rounded-lg bg-cyan-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-cyan-500 cursor-pointer"
+            gl={{
+              antialias: true,
+              powerPreference: 'default',
+              preserveDrawingBuffer: Boolean(onRegisterCapture),
+            }}
           >
-            Restaurar Avatar 3D
-          </button>
-        </div>
-      )}
+            <color attach="background" args={[bgColor]} />
 
-      <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-lg bg-slate-950/90 px-3 py-1.5 text-[11px] font-medium text-amber-200">
+            <hemisphereLight args={['#f8fafc', '#94a3b8', 1.15]} />
+            <directionalLight position={[1.4, 2.4, 2.2]} intensity={1.65} color="#fffaf0" />
+            <directionalLight position={[-1.6, 1.8, 1.4]} intensity={0.75} color="#dbeafe" />
+            <directionalLight position={[0, 1.9, -1.8]} intensity={0.55} color="#e2e8f0" />
+
+            <Suspense fallback={null}>
+              <AvatarScene
+                modelUrl={modelUrl}
+                pose={pose}
+                animationClip={animationClip}
+                playbackTime={playbackTime}
+                isPlaying={isPlaying}
+                speed={speed}
+                smoothDamping={smoothDamping}
+                eyeTrackingEnabled={eyeTrackingEnabled}
+                selectedPart={selectedPart}
+                showJointSelectors={showJointSelectors}
+                gizmoMode={gizmoMode}
+                onSelectPart={onSelectPart}
+                onGizmoDragStateChange={setGizmoDragging}
+                onGizmoDragStart={onGizmoDragStart}
+                onGizmoTransformIK={onGizmoTransformIK}
+                onGizmoRotatePart={onGizmoRotatePart}
+                onRigReady={handleRigReady}
+              />
+            </Suspense>
+
+            <WebGLContextGuard
+              onContextLost={() => setContextLost(true)}
+              onContextRestored={() => setContextLost(false)}
+            />
+            <CaptureBridge onRegisterCapture={onRegisterCapture} />
+            <CameraController
+              preset={cameraPreset}
+              resetSignal={resetSignal}
+              enabled={!gizmoDragging}
+            />
+          </Canvas>
+        </AvatarErrorBoundary>
+
+        {!loaded && !contextLost && <LoadingOverlay />}
+
+        {contextLost && (
+          <div
+            role="alert"
+            className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/90 p-5 text-center text-slate-100"
+          >
+            <p className="text-sm font-semibold text-amber-300">
+              Contexto gráfico 3D pausado pelo navegador
+            </p>
+            <p className="mt-1 max-w-xs text-xs text-slate-300">
+              Toque abaixo para restaurar o avatar 3D sem perder seu progresso.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setContextLost(false)
+                setLoaded(false)
+                setRetryKey((k) => k + 1)
+              }}
+              className="mt-3 rounded-lg bg-cyan-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-cyan-500 cursor-pointer"
+            >
+              Restaurar Avatar 3D
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Barrinha discreta FORA do canvas 3D para nunca cobrir as mãos do avatar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-slate-950/95 px-3 py-1.5">
+        <span className="text-[10px] font-medium leading-tight text-amber-200 sm:text-[11px]">
           {badgeText}
         </span>
-        <span className="rounded-lg bg-slate-950/85 px-2.5 py-1 text-[10px] text-slate-200">
+        <span className="hidden text-[10px] text-slate-400 sm:inline">
           {gizmoMode !== 'off'
             ? 'Arraste o gizmo 3D • Clique nos pontos para selecionar'
             : 'Arraste para girar • Role para zoom'}
