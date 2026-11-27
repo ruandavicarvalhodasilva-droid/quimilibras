@@ -32,7 +32,7 @@ function RouteFallback() {
 export function App() {
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-[#071124] text-[#F1F5F9]">
+      <div className="flex min-h-[100dvh] flex-col bg-[#071124] text-[#F1F5F9]">
         <Navbar />
         <main id="conteudo-principal" className="flex-1">
           <Suspense fallback={<RouteFallback />}>

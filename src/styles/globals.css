@@ -22,13 +22,16 @@
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: #071124;
     color: #F1F5F9;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4 {
@@ -62,13 +65,15 @@
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.surface-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: rgba(34, 211, 238, 0.34);
-  box-shadow:
-    0 18px 40px -14px rgba(2, 6, 23, 0.8),
-    0 0 0 1px rgba(34, 211, 238, 0.12),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+@media (hover: hover) {
+  .surface-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 211, 238, 0.34);
+    box-shadow:
+      0 18px 40px -14px rgba(2, 6, 23, 0.8),
+      0 0 0 1px rgba(34, 211, 238, 0.12),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
 }
 
 /* Link de pulo de navegação para leitores de tela e teclado */

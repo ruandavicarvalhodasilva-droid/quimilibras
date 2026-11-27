@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
   CheckCircle2,
   Loader2,
@@ -21,9 +21,14 @@ import {
   MultiplayerServiceError,
   submitAnswer,
 } from '@/services/multiplayer/roomService'
-import { subscribeToRoom } from '@/services/multiplayer/realtimeService'
+import {
+  subscribeToRoom,
+  type RoomSubscriptionHandle,
+} from '@/services/multiplayer/realtimeService'
 import {
   clearParticipantSession,
+  filterActiveParticipants,
+  getOrCreateClientId,
   getParticipantSession,
   isValidRoomUuid,
 } from '@/utils/multiplayerSession'
@@ -33,6 +38,7 @@ import type { RoomStateResponse } from '@/types/multiplayer'
 type ConnectionUiStatus = 'connecting' | 'connected' | 'reconnecting' | 'error'
 
 export default function ParticipantLobby() {
+  const navigate = useNavigate()
   const { roomId } = useParams<{ roomId: string }>()
   const onlineAvailable = isSupabaseConfigured()
 
@@ -46,6 +52,31 @@ export default function ParticipantLobby() {
   const [connectionStatus, setConnectionStatus] =
     useState<ConnectionUiStatus>('connecting')
   const [reconnectTick, setReconnectTick] = useState(0)
+  const [onlineIds, setOnlineIds] = useState<Set<string>>(() => new Set())
+  const [presenceSynced, setPresenceSynced] = useState(false)
+  const subscriptionRef = useRef<RoomSubscriptionHandle | null>(null)
+
+  const activeLobbyParticipants = useMemo(
+    () =>
+      filterActiveParticipants(roomState?.participants ?? [], {
+        onlineIds,
+        presenceSynced,
+        onlyOnlineInLobby: true,
+        alwaysIncludeId: session?.participantId,
+      }),
+    [onlineIds, presenceSynced, roomState?.participants, session?.participantId],
+  )
+
+  const dedupedMatchParticipants = useMemo(
+    () =>
+      filterActiveParticipants(roomState?.participants ?? [], {
+        onlineIds,
+        presenceSynced,
+        onlyOnlineInLobby: false,
+        alwaysIncludeId: session?.participantId,
+      }),
+    [onlineIds, presenceSynced, roomState?.participants, session?.participantId],
+  )
 
   const refreshAuthoritativeState = useCallback(async () => {
     if (!validUuid || !session) return
@@ -89,13 +120,27 @@ export default function ParticipantLobby() {
         role: 'participant',
         participantId: session.participantId,
         nickname: session.nickname,
+        clientId: session.clientId ?? getOrCreateClientId(),
       },
       callbacks: {
         onParticipantJoined: () => {
           void refreshAuthoritativeState()
         },
-        onParticipantLeft: () => {
+        onParticipantLeft: (event) => {
+          const leftId = event.payload?.participantId
+          if (typeof leftId === 'string') {
+            setOnlineIds((prev) => {
+              if (!prev.has(leftId)) return prev
+              const next = new Set(prev)
+              next.delete(leftId)
+              return next
+            })
+          }
           void refreshAuthoritativeState()
+        },
+        onPresenceSync: (ids) => {
+          setOnlineIds(new Set(ids.filter((id) => !id.startsWith('host:'))))
+          setPresenceSynced(true)
         },
         onAuthoritativeRefreshNeeded: () => {
           void refreshAuthoritativeState()
@@ -107,9 +152,19 @@ export default function ParticipantLobby() {
         },
       },
     })
+    subscriptionRef.current = handle
+
+    const handlePageExit = () => {
+      void handle?.leave()
+    }
+    window.addEventListener('pagehide', handlePageExit)
+    window.addEventListener('beforeunload', handlePageExit)
 
     return () => {
-      void handle?.unsubscribe()
+      window.removeEventListener('pagehide', handlePageExit)
+      window.removeEventListener('beforeunload', handlePageExit)
+      subscriptionRef.current = null
+      void handle?.leave()
     }
   }, [onlineAvailable, validUuid, session, refreshAuthoritativeState, reconnectTick])
 
@@ -174,15 +229,24 @@ export default function ParticipantLobby() {
     setReconnectTick((n) => n + 1)
   }
 
+  const handleLeaveRoom = async () => {
+    await subscriptionRef.current?.leave()
+    clearParticipantSession(session.roomId)
+    navigate('/entrar', { replace: true })
+  }
+
   // Fase 3: Partida Encerrada -> Pódio Final
   if (roomState && (roomState.room.status === 'ended' || roomState.room.status === 'expired')) {
     return (
       <MultiplayerPodium
         role="participant"
         pin={formatPinDisplay(roomState.room.pin)}
-        participants={roomState.participants}
+        participants={dedupedMatchParticipants}
         currentParticipantId={session.participantId}
-        onResetSession={() => clearParticipantSession(session.roomId)}
+        onResetSession={() => {
+          void subscriptionRef.current?.leave()
+          clearParticipantSession(session.roomId)
+        }}
       />
     )
   }
@@ -193,7 +257,7 @@ export default function ParticipantLobby() {
       <ParticipantLiveMatch
         nickname={session.nickname}
         participantId={session.participantId}
-        roomState={roomState}
+        roomState={{ ...roomState, participants: dedupedMatchParticipants }}
         connectionStatus={connectionStatus}
         submittingAnswer={submittingAnswer}
         errorMsg={errorMsg}
@@ -228,15 +292,14 @@ export default function ParticipantLobby() {
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               Reconectar
             </Button>
-            <Link
-              to="/entrar"
-              onClick={() => clearParticipantSession(session.roomId)}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => void handleLeaveRoom()}
             >
-              <Button variant="ghost" size="sm">
-                <LogOut className="h-4 w-4" aria-hidden="true" />
-                Sair
-              </Button>
-            </Link>
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              Sair
+            </Button>
           </div>
         </div>
 
@@ -277,7 +340,7 @@ export default function ParticipantLobby() {
               Participantes na sala
             </span>
             <span className="font-[var(--font-mono)] text-xs text-slate-400">
-              {roomState?.participants.length ?? 1} online
+              {activeLobbyParticipants.length} online
             </span>
           </div>
 
@@ -288,7 +351,7 @@ export default function ParticipantLobby() {
             </div>
           ) : (
             <ul className="mt-3 flex flex-wrap gap-2">
-              {(roomState?.participants ?? []).map((p) => (
+              {activeLobbyParticipants.map((p) => (
                 <li
                   key={p.id}
                   className="rounded-xl border border-white/10 bg-[#071124]/80 px-3 py-1.5 text-xs font-medium text-slate-200"

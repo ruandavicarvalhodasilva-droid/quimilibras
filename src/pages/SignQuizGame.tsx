@@ -396,7 +396,7 @@ export default function SignQuizGame() {
                   </Suspense>
 
                   {clipLoading && (
-                    <div className="pointer-events-none absolute right-3 top-3 rounded-lg bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-cyan-200 backdrop-blur-sm">
+                    <div className="pointer-events-none absolute right-3 top-3 rounded-lg bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-cyan-200">
                       Carregando sinal...
                     </div>
                   )}

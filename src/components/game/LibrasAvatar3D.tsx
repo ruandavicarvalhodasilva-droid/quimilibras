@@ -229,6 +229,35 @@ function CaptureBridge({
   return null
 }
 
+function WebGLContextGuard({
+  onContextLost,
+  onContextRestored,
+}: {
+  onContextLost: () => void
+  onContextRestored: () => void
+}) {
+  const { gl } = useThree()
+
+  useEffect(() => {
+    const dom = gl.domElement
+    const handleLost = (event: Event) => {
+      event.preventDefault()
+      onContextLost()
+    }
+    const handleRestored = () => {
+      onContextRestored()
+    }
+    dom.addEventListener('webglcontextlost', handleLost, false)
+    dom.addEventListener('webglcontextrestored', handleRestored, false)
+    return () => {
+      dom.removeEventListener('webglcontextlost', handleLost, false)
+      dom.removeEventListener('webglcontextrestored', handleRestored, false)
+    }
+  }, [gl, onContextLost, onContextRestored])
+
+  return null
+}
+
 interface AvatarSceneProps {
   modelUrl: string
   pose?: AvatarPose
@@ -568,8 +597,12 @@ export function LibrasAvatar3D({
   onRegisterCapture,
 }: LibrasAvatar3DProps) {
   const [loaded, setLoaded] = useState(false)
+  const [contextLost, setContextLost] = useState(false)
   const [retryKey, setRetryKey] = useState(0)
   const [gizmoDragging, setGizmoDragging] = useState(false)
+  const [maxDpr] = useState(() =>
+    typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 1.5) : 1.5,
+  )
   const [webglSupported] = useState(() => {
     if (typeof window === 'undefined') return true
     try {
@@ -609,18 +642,20 @@ export function LibrasAvatar3D({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-white/12 shadow-xl ${className}`}
+      className={`relative isolate overflow-hidden rounded-2xl border border-white/12 shadow-xl ${className}`}
       style={{ backgroundColor: bgColor }}
     >
       <AvatarErrorBoundary
         key={retryKey}
         onRetry={() => {
           setLoaded(false)
+          setContextLost(false)
           setRetryKey((k) => k + 1)
         }}
       >
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, maxDpr]}
+          resize={{ scroll: false, debounce: { scroll: 150, resize: 150 } }}
           camera={{
             position: CAMERA_PRESETS['waist-up'].position,
             fov: 32,
@@ -630,7 +665,7 @@ export function LibrasAvatar3D({
           gl={{
             antialias: true,
             powerPreference: 'default',
-            preserveDrawingBuffer: true,
+            preserveDrawingBuffer: Boolean(onRegisterCapture),
           }}
         >
           <color attach="background" args={[bgColor]} />
@@ -662,6 +697,10 @@ export function LibrasAvatar3D({
             />
           </Suspense>
 
+          <WebGLContextGuard
+            onContextLost={() => setContextLost(true)}
+            onContextRestored={() => setContextLost(false)}
+          />
           <CaptureBridge onRegisterCapture={onRegisterCapture} />
           <CameraController
             preset={cameraPreset}
@@ -671,13 +710,38 @@ export function LibrasAvatar3D({
         </Canvas>
       </AvatarErrorBoundary>
 
-      {!loaded && <LoadingOverlay />}
+      {!loaded && !contextLost && <LoadingOverlay />}
+
+      {contextLost && (
+        <div
+          role="alert"
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/90 p-5 text-center text-slate-100"
+        >
+          <p className="text-sm font-semibold text-amber-300">
+            Contexto gráfico 3D pausado pelo navegador
+          </p>
+          <p className="mt-1 max-w-xs text-xs text-slate-300">
+            Toque abaixo para restaurar o avatar 3D sem perder seu progresso.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setContextLost(false)
+              setLoaded(false)
+              setRetryKey((k) => k + 1)
+            }}
+            className="mt-3 rounded-lg bg-cyan-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-cyan-500 cursor-pointer"
+          >
+            Restaurar Avatar 3D
+          </button>
+        </div>
+      )}
 
       <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-lg bg-slate-950/80 px-3 py-1.5 text-[11px] font-medium text-amber-200 backdrop-blur-sm">
+        <span className="rounded-lg bg-slate-950/90 px-3 py-1.5 text-[11px] font-medium text-amber-200">
           {badgeText}
         </span>
-        <span className="rounded-lg bg-slate-950/70 px-2.5 py-1 text-[10px] text-slate-200 backdrop-blur-sm">
+        <span className="rounded-lg bg-slate-950/85 px-2.5 py-1 text-[10px] text-slate-200">
           {gizmoMode !== 'off'
             ? 'Arraste o gizmo 3D • Clique nos pontos para selecionar'
             : 'Arraste para girar • Role para zoom'}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   Check,
@@ -34,6 +34,7 @@ import { subscribeToRoom } from '@/services/multiplayer/realtimeService'
 import {
   buildJoinRoomUrl,
   clearHostSession,
+  filterActiveParticipants,
   getHostSession,
   isValidRoomUuid,
 } from '@/utils/multiplayerSession'
@@ -58,6 +59,28 @@ export default function HostLobby() {
   const [copiedField, setCopiedField] = useState<'pin' | 'link' | null>(null)
   const [actionLoading, setActionLoading] = useState<string | null>(null)
   const [reconnectTick, setReconnectTick] = useState(0)
+  const [onlineIds, setOnlineIds] = useState<Set<string>>(() => new Set())
+  const [presenceSynced, setPresenceSynced] = useState(false)
+
+  const activeLobbyParticipants = useMemo(
+    () =>
+      filterActiveParticipants(roomState?.participants ?? [], {
+        onlineIds,
+        presenceSynced,
+        onlyOnlineInLobby: true,
+      }),
+    [onlineIds, presenceSynced, roomState?.participants],
+  )
+
+  const dedupedMatchParticipants = useMemo(
+    () =>
+      filterActiveParticipants(roomState?.participants ?? [], {
+        onlineIds,
+        presenceSynced,
+        onlyOnlineInLobby: false,
+      }),
+    [onlineIds, presenceSynced, roomState?.participants],
+  )
 
   const refreshAuthoritativeState = useCallback(async () => {
     if (!validUuid || !hostSession) return
@@ -103,8 +126,21 @@ export default function HostLobby() {
         onParticipantJoined: () => {
           void refreshAuthoritativeState()
         },
-        onParticipantLeft: () => {
+        onParticipantLeft: (event) => {
+          const leftId = event.payload?.participantId
+          if (typeof leftId === 'string') {
+            setOnlineIds((prev) => {
+              if (!prev.has(leftId)) return prev
+              const next = new Set(prev)
+              next.delete(leftId)
+              return next
+            })
+          }
           void refreshAuthoritativeState()
+        },
+        onPresenceSync: (ids) => {
+          setOnlineIds(new Set(ids.filter((id) => !id.startsWith('host:'))))
+          setPresenceSynced(true)
         },
         onAnswerReceived: () => {
           void refreshAuthoritativeState()
@@ -231,7 +267,7 @@ export default function HostLobby() {
       <MultiplayerPodium
         role="host"
         pin={formatPinDisplay(roomState.room.pin)}
-        participants={roomState.participants}
+        participants={dedupedMatchParticipants}
         onResetSession={() => clearHostSession(hostSession.roomId)}
       />
     )
@@ -241,7 +277,7 @@ export default function HostLobby() {
   if (roomState && roomState.room.status === 'active') {
     return (
       <HostLiveMatch
-        roomState={roomState}
+        roomState={{ ...roomState, participants: dedupedMatchParticipants }}
         connectionStatus={connectionStatus}
         actionLoading={actionLoading}
         errorMsg={errorMsg}
@@ -404,14 +440,14 @@ export default function HostLobby() {
                       {getDifficultyLabel(roomState.room.difficulty)}
                     </Badge>
                     <Badge variant="neutral">
-                      {roomState.participants.length} / {roomState.room.max_participants}
+                      {activeLobbyParticipants.length} / {roomState.room.max_participants}
                     </Badge>
                   </>
                 )}
               </div>
             </div>
 
-            {!roomState || roomState.participants.length === 0 ? (
+            {!roomState || activeLobbyParticipants.length === 0 ? (
               <div className="flex min-h-[260px] flex-col items-center justify-center text-center">
                 <Users className="h-10 w-10 text-slate-600" aria-hidden="true" />
                 <p className="mt-3 text-base font-semibold text-slate-200">
@@ -425,7 +461,7 @@ export default function HostLobby() {
               </div>
             ) : (
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {roomState.participants.map((p) => (
+                {activeLobbyParticipants.map((p) => (
                   <li
                     key={p.id}
                     className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#071124]/75 px-4 py-3"

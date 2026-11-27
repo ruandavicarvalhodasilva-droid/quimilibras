@@ -49,6 +49,7 @@ export interface RoomRealtimeCallbacks {
 
 export interface RoomSubscriptionHandle {
   channelName: string
+  leave: () => Promise<void>
   unsubscribe: () => Promise<void>
 }
 
@@ -59,7 +60,12 @@ export interface RoomSubscriptionHandle {
 export function subscribeToRoom(params: {
   roomId: string
   presenceKey?: string
-  presenceMeta?: { participantId?: string; nickname?: string; role: 'host' | 'participant' }
+  presenceMeta?: {
+    participantId?: string
+    nickname?: string
+    clientId?: string
+    role: 'host' | 'participant'
+  }
   callbacks: RoomRealtimeCallbacks
 }): RoomSubscriptionHandle | null {
   const client = getSupabaseClient()
@@ -136,9 +142,46 @@ export function subscribeToRoom(params: {
     }
   })
 
+  let closed = false
+
+  const leave = async () => {
+    if (closed) return
+    closed = true
+    try {
+      if (params.presenceMeta?.role === 'participant' && params.presenceMeta.participantId) {
+        await channel.untrack()
+        await channel.send({
+          type: 'broadcast',
+          event: 'participant_left',
+          payload: {
+            roomId: params.roomId,
+            eventType: 'participant_left',
+            payload: {
+              participantId: params.presenceMeta.participantId,
+              clientId: params.presenceMeta.clientId,
+            },
+            timestamp: new Date().toISOString(),
+          },
+        })
+      }
+    } catch {
+      // ignora erros durante encerramento/navegação
+    } finally {
+      await client.removeChannel(channel)
+    }
+  }
+
   return {
     channelName,
+    leave,
     unsubscribe: async () => {
+      if (closed) return
+      closed = true
+      try {
+        await channel.untrack()
+      } catch {
+        // noop
+      }
       await client.removeChannel(channel)
     },
   }

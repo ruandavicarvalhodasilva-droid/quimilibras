@@ -7,8 +7,18 @@ import { Card } from '@/components/ui/card'
 import { MolecularBackdrop } from '@/components/layout/MolecularBackdrop'
 import { SupabaseUnavailableNotice } from '@/components/multiplayer/SupabaseUnavailableNotice'
 import { isSupabaseConfigured } from '@/lib/supabase'
-import { joinRoom, MultiplayerServiceError } from '@/services/multiplayer/roomService'
-import { saveParticipantSession } from '@/utils/multiplayerSession'
+import {
+  joinRoom,
+  MultiplayerServiceError,
+  validateParticipant,
+} from '@/services/multiplayer/roomService'
+import {
+  clearRejoinSessionByPin,
+  getOrCreateClientId,
+  getRejoinSessionByPin,
+  normalizeNicknameKey,
+  saveParticipantSession,
+} from '@/utils/multiplayerSession'
 import {
   formatPinDisplay,
   isValidPin,
@@ -47,6 +57,36 @@ export default function JoinRoom() {
     setErrorMsg(null)
 
     try {
+      const clientId = getOrCreateClientId()
+      const existing = getRejoinSessionByPin(cleanPin)
+
+      // Se o mesmo dispositivo já entrou nesta sala com o mesmo apelido, reaproveita o registro existente (evita duplicação)
+      if (
+        existing &&
+        normalizeNicknameKey(existing.nickname) === normalizeNicknameKey(nickCheck.normalized)
+      ) {
+        try {
+          const check = await validateParticipant(existing.roomId, existing.participantToken)
+          if (
+            check.valid &&
+            check.state &&
+            check.state.room.pin === cleanPin &&
+            check.state.room.status !== 'ended' &&
+            check.state.room.status !== 'expired'
+          ) {
+            saveParticipantSession({
+              ...existing,
+              clientId,
+            })
+            navigate(`/sala/${existing.roomId}/participante`, { replace: true })
+            return
+          }
+          clearRejoinSessionByPin(cleanPin)
+        } catch {
+          clearRejoinSessionByPin(cleanPin)
+        }
+      }
+
       const response = await joinRoom({
         pin: cleanPin,
         nickname: nickCheck.normalized,
@@ -59,6 +99,7 @@ export default function JoinRoom() {
         nickname: response.participant.nickname,
         participantToken: response.participantToken,
         joinedAt: response.participant.joined_at,
+        clientId,
       })
 
       navigate(`/sala/${response.room.id}/participante`, { replace: true })
