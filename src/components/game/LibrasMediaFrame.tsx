@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle,
   BookMarked,
@@ -13,6 +13,7 @@ import {
   Scale,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   UserCheck,
 } from 'lucide-react'
 import {
@@ -21,7 +22,55 @@ import {
   type LibrasCurationStatus,
   type LibrasMediaAsset,
 } from '@/types/game'
+import type { AvatarAnimationClip } from '@/avatar/types'
+import { LIBRAS_SIGN_REGISTRY, type LibrasSignId } from '@/avatar/library/registry'
+import { loadLibrasSign } from '@/avatar/library/signLoader'
 import { Badge } from '@/components/ui/badge'
+
+const LibrasAvatar3D = lazy(() => import('@/components/game/LibrasAvatar3D'))
+const EXPERIMENTAL_NOTICE = 'REPRODUÇÃO EXPERIMENTAL — NÃO VALIDADA LINGUISTICAMENTE.'
+
+function slugifyConcept(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+function resolveExperimentalSignId(
+  media: LibrasMediaAsset,
+  conceptHint?: string,
+): LibrasSignId | null {
+  const candidates = [media.curation?.concept, conceptHint].filter(
+    (v): v is string => Boolean(v && v.trim()),
+  )
+
+  for (const raw of candidates) {
+    const slug = slugifyConcept(raw)
+    if (!slug) continue
+
+    const exact = LIBRAS_SIGN_REGISTRY.find(
+      (entry) =>
+        entry.availability === 'ready_experimental' &&
+        (entry.id === slug || slugifyConcept(entry.concept) === slug),
+    )
+    if (exact) return exact.id
+
+    // Match parcial controlado (ex.: "Átomos" -> "atomo", "Água (H2O)" -> "agua")
+    const fuzzy = LIBRAS_SIGN_REGISTRY.find((entry) => {
+      if (entry.availability !== 'ready_experimental') return false
+      const entrySlug = slugifyConcept(entry.concept)
+      return slug.startsWith(entrySlug) || entrySlug.startsWith(slug)
+    })
+    if (fuzzy) return fuzzy.id
+  }
+
+  return null
+}
 
 interface LibrasMediaFrameProps {
   media: LibrasMediaAsset
@@ -66,6 +115,9 @@ export function LibrasMediaFrame({
   const [showCaptions, setShowCaptions] = useState(defaultShowCaptions)
   const [speedIndex, setSpeedIndex] = useState<number>(1) // 1.0x
   const [isPlaying, setIsPlaying] = useState(false)
+  const [avatarPlaying, setAvatarPlaying] = useState(true)
+  const [avatarClip, setAvatarClip] = useState<AvatarAnimationClip | null>(null)
+  const [avatarLoading, setAvatarLoading] = useState(false)
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
   const approved = isLibrasMediaApproved(media)
@@ -74,6 +126,33 @@ export function LibrasMediaFrame({
   const canRenderVideo = (approved || consultableOnly) && Boolean(activeUrl)
   const isIframe = Boolean(activeUrl && isEmbedIframeUrl(activeUrl))
   const currentSpeed = SPEED_OPTIONS[speedIndex]
+
+  const matchedSignId = useMemo(
+    () => (canRenderVideo ? null : resolveExperimentalSignId(media, conceptHint)),
+    [canRenderVideo, conceptHint, media],
+  )
+  const useExperimentalAvatar = !canRenderVideo && matchedSignId !== null
+
+  useEffect(() => {
+    if (!matchedSignId) {
+      setAvatarClip(null)
+      setAvatarLoading(false)
+      return
+    }
+    let cancelled = false
+    setAvatarLoading(true)
+    loadLibrasSign(matchedSignId).then((res) => {
+      if (cancelled) return
+      if (res.ok) {
+        setAvatarClip(res.clip)
+        setAvatarPlaying(true)
+      }
+      setAvatarLoading(false)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [matchedSignId])
 
   const curation = media.curation
   const institutionLabel = curation?.sourceInstitution ?? media.sourceReference
@@ -121,11 +200,44 @@ export function LibrasMediaFrame({
               <ShieldCheck className="h-3 w-3" aria-hidden="true" />
               Sinal validado
             </Badge>
+          ) : useExperimentalAvatar ? (
+            <Badge variant="warning" className="text-[11px]">
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              Avatar 3D • Estudo experimental
+            </Badge>
           ) : (
             <Badge variant="warning" className="text-[11px]">
               <ShieldAlert className="h-3 w-3" aria-hidden="true" />
               {getCurationStatusBadge(curation?.status)}
             </Badge>
+          )}
+
+          {useExperimentalAvatar && (
+            <>
+              <button
+                type="button"
+                onClick={() => setAvatarPlaying((prev) => !prev)}
+                className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition-colors hover:bg-white/10 cursor-pointer"
+                aria-label={avatarPlaying ? 'Pausar avatar 3D' : 'Reproduzir avatar 3D'}
+              >
+                {avatarPlaying ? (
+                  <Pause className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+                ) : (
+                  <Play className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+                )}
+                {avatarPlaying ? 'Pausar' : 'Reproduzir'}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCycleSpeed}
+                className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1 font-[var(--font-mono)] text-[11px] font-medium text-slate-200 transition-colors hover:bg-white/10 cursor-pointer"
+                aria-label={`Velocidade do avatar ${currentSpeed}x. Clique para alternar.`}
+              >
+                <Gauge className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
+                {currentSpeed}x
+              </button>
+            </>
           )}
 
           {canRenderVideo && !isIframe && media.type === 'video' && (
@@ -196,9 +308,13 @@ export function LibrasMediaFrame({
       {/* Área principal de exibição */}
       <div
         className={
-          compact
-            ? 'relative flex min-h-[168px] flex-col items-center justify-center p-4'
-            : 'relative flex aspect-video max-h-[360px] w-full flex-col items-center justify-center p-6'
+          useExperimentalAvatar
+            ? compact
+              ? 'relative h-[260px] w-full p-2 sm:h-[300px]'
+              : 'relative h-[320px] w-full p-3 sm:h-[360px]'
+            : compact
+              ? 'relative flex min-h-[168px] flex-col items-center justify-center p-4'
+              : 'relative flex aspect-video max-h-[360px] w-full flex-col items-center justify-center p-6'
         }
       >
         {canRenderVideo && activeUrl ? (
@@ -236,6 +352,33 @@ export function LibrasMediaFrame({
               className="h-full w-full rounded-xl object-contain"
             />
           )
+        ) : useExperimentalAvatar ? (
+          <div className="relative h-full w-full overflow-hidden rounded-xl">
+            <Suspense
+              fallback={
+                <div className="flex h-full w-full items-center justify-center bg-[#071124] text-xs text-slate-400">
+                  Carregando avatar 3D...
+                </div>
+              }
+            >
+              <LibrasAvatar3D
+                animationClip={avatarClip}
+                isPlaying={avatarPlaying}
+                speed={currentSpeed}
+                smoothDamping={true}
+                eyeTrackingEnabled={false}
+                cameraPreset="waist-up"
+                backgroundTone="light-neutral"
+                badgeText={EXPERIMENTAL_NOTICE}
+                className="h-full w-full"
+              />
+            </Suspense>
+            {avatarLoading && (
+              <div className="pointer-events-none absolute right-3 top-3 rounded-lg bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-cyan-200">
+                Carregando sinal...
+              </div>
+            )}
+          </div>
         ) : (
           <div className="flex max-w-xl flex-col items-center text-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-400/30 bg-violet-500/12 text-violet-300">
